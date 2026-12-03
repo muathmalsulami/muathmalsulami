@@ -1,0 +1,10 @@
+200 https://muathmalsulami.github.io/#home
+200 https://muathmalsulami.github.io/?case=ncm
+200 https://muathmalsulami.github.io/?case=numoo
+200 https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93
+HTTP 999 https://www.linkedin.com/in/muath-m-alsulami/
+HTTP 999 https://www.linkedin.com/in/muath-m-alsulami/details/certifications/
+200 https://github.com/muathmalsulami/muathmalsulami.github.io/blob/main/.github/workflows/pages.yml
+200 https://github.com/muathmalsulami/muathmalsulami.github.io/tree/main/qa
+200 https://github.com/muathmalsulami/muathmalsulami.github.io
+200 https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L651-L713
