@@ -1,0 +1,16 @@
+[
+  {
+    "site": "dark",
+    "os": "light",
+    "mode": "auto",
+    "background": "rgb(255, 255, 255)",
+    "animated": "https://github.com/muathmalsulami/muathmalsulami/raw/design/flagship-atelier/assets/flagship/hero.svg"
+  },
+  {
+    "site": "light",
+    "os": "dark",
+    "mode": "auto",
+    "background": "rgb(13, 17, 23)",
+    "animated": "https://github.com/muathmalsulami/muathmalsulami/raw/design/flagship-atelier/assets/flagship/hero.svg"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "src": [
+    [
+      "hero-mobile.svg",
+      "auto"
+    ],
+    [
+      "capabilities-mobile.svg",
+      "auto"
+    ],
+    [
+      "numoo-mobile.svg",
+      "auto"
+    ],
+    [
+      "ncm-mobile.svg",
+      "auto"
+    ],
+    [
+      "portfolio-mobile.svg",
+      "auto"
+    ],
+    [
+      "journey-mobile.svg",
+      "auto"
+    ],
+    [
+      "closing-mobile.svg",
+      "auto"
+    ]
+  ],
+  "belowFoldWhenReached": "resting",
+  "restAfterWait": true
+}
