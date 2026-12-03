@@ -6,13 +6,13 @@ import re
 STUDIO = Path(__file__).resolve().parent
 OUT = STUDIO.parent / "assets/flagship"
 ATLAS = [
-    ("Model integration", "Numoo · team capstone", "From a Flask endpoint to a prediction.", [
+    ("Model integration", "Numoo · team capstone", "Serve a team model through a REST endpoint.", [
         ("python", "Python"), ("flask", "Flask")], "#ffc597"),
-    ("Service observability", "NCM · co-op lab", "Host metrics and logs in one view.", [
+    ("Service observability", "NCM · co-op lab", "Query host metrics and inspect service logs.", [
         ("docker", "Docker"), ("prometheus", "Prometheus"), ("grafana", "Grafana"), ("loki", "Loki")], "#ccb0f6"),
-    ("Bilingual interfaces", "Portfolio · published site", "Layouts for two reading directions.", [
+    ("Bilingual interfaces", "Portfolio · published site", "Handle RTL, LTR and keyboard focus.", [
         ("html", "HTML"), ("css", "CSS"), ("javascript", "JavaScript")], "#ffc597"),
-    ("Version control", "Portfolio · reviewed changes", "Branch, review and ship a change.", [
+    ("Version control", "Portfolio · reviewed changes", "Trace a change from commit to deployment.", [
         ("git", "Git"), ("github", "GitHub")], "#ccb0f6"),
 ]
 MILESTONES = [
@@ -119,4 +119,5 @@ if __name__=="__main__":
             for still in (False,True):
                 suffix=("-mobile" if mobile else "")+("-still" if still else "")
                 (OUT/f"{name}{suffix}.svg").write_text(draw(mobile,still),encoding="utf-8",newline="\n")
+
 

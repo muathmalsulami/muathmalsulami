@@ -19,7 +19,9 @@ assert "3.54" not in readme and "Second Class Honors" in readme
 assert "My teammates trained the models" in readme
 parser = Artwork()
 parser.feed(readme)
-assert len(parser.pictures) == 7
+expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing"}
+found = {Path(picture[-1]["src"]).stem.removesuffix("-still") for picture in parser.pictures}
+assert len(parser.pictures) == len(expected) and found == expected
 for picture in parser.pictures:
     assert len(picture) == 4 and picture[-1]["alt"].strip()
     for item in picture:
@@ -37,4 +39,5 @@ for picture in parser.pictures:
             assert re.search(r"@keyframes|<animate", svg), ref
         assert not re.search(r"animation[^{};]*\binfinite\b|repeatCount=[\"']indefinite", svg), ref
 print("Checked seven responsive compositions, 28 SVGs, reduced-motion sources and attribution text.")
+
 

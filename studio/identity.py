@@ -30,14 +30,25 @@ def emblem(x, y, scale):
     return positioned(x, y, scale, paths("ridge"), f'fill="{PAPER}"')
 
 
-def styles(still):
+def styles(still, reprise=False):
     rest = f'.point{{fill:{PEACH}}}'
     if still:
         return rest
-    return rest + f"""
+    pen = (f"reprise 4.55s .12s {EASE} both" if reprise
+           else f"ink 1.65s .50s {EASE} both")
+    tail_delay = ".34s" if reprise else "1.05s"
+    repeat_keyframes = """
+@keyframes reprise{
+  0%,4%{stroke-dashoffset:100}
+  31%,51%{stroke-dashoffset:0}
+  68%,70%{stroke-dashoffset:100}
+  98%,100%{stroke-dashoffset:0}
+}
+""" if reprise else ""
+    return rest + repeat_keyframes + f"""
 @media(prefers-reduced-motion:no-preference){{
-.signature-stroke{{stroke-dasharray:100;animation:ink 1.65s .50s {EASE} both}}
-.signature-tail{{animation-delay:1.05s}}
+.signature-stroke{{stroke-dasharray:100;animation:{pen}}}
+.signature-tail{{animation-delay:{tail_delay}}}
 .name-mask{{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s {EASE} both}}
 .frame{{stroke-dasharray:100;animation:ink 1.35s {EASE} both}}
 .portrait{{animation:enter .78s .12s {EASE} both}}
@@ -50,9 +61,9 @@ def styles(still):
 """
 
 
-def root(w,h,title,inside,still):
+def root(w,h,title,inside,still,reprise=False):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<title>{title}</title><style>{styles(still)}</style>{inside}</svg>
+<title>{title}</title><style>{styles(still,reprise)}</style>{inside}</svg>
 """
 
 
@@ -64,7 +75,9 @@ def hero(mobile,still):
         en=name(19,155,41,"latin",PAPER)
         px,py,pw=223,142,217
         ex,ey,es=15,15,.39
-        label_x,label_y,label_size=74,44,15
+        label = ('<text x="74" y="32" fill="#f0dce8" font-family="Arial,sans-serif" font-size="18">'
+                 '<tspan>Software Engineering · AI Integration</tspan>'
+                 '<tspan x="74" dy="23">· Systems Observability</tspan></text>')
         arch="M226 294v-80a106 106 0 0 1 212 0v80"
         arc="M243 294v-81a89 89 0 0 1 178 0v81"
         guide="M19 182h164"
@@ -76,7 +89,8 @@ def hero(mobile,still):
         en=name(36,220,88,"latin",PAPER)
         px,py,pw=539,45,421
         ex,ey,es=35,20,.46
-        label_x,label_y,label_size=107,54,18
+        label = ('<text x="107" y="54" fill="#f0dce8" font-family="Arial,sans-serif" font-size="21">'
+                 'Software Engineering · AI Integration · Systems Observability</text>')
         arch="M535 344v-75a211 211 0 0 1 422 0v75"
         arc="M554 344v-75a192 192 0 0 1 384 0v75"
         guide="M39 242h458"
@@ -94,12 +108,12 @@ def hero(mobile,still):
 <g fill="none"><path d="{arch}" class="frame" pathLength="100" stroke="url(#edge)" stroke-width="1.3"/>
 <path d="{arc}" stroke="#b895f1" opacity=".22"/><path d="{guide}" stroke="#a9899a" opacity=".44"/></g>
 {emblem(ex,ey,es)}
-<text x="{label_x}" y="{label_y}" fill="#e0c9d7" font-family="Arial,sans-serif" font-size="{label_size}">Makkah, Saudi Arabia</text>
+{label}
 <g clip-path="url(#reveal)">{ar}</g>{en}
 <g class="portrait"><image x="{px}" y="{py}" width="{pw}" height="{ph:.2f}" xlink:href="data:image/webp;base64,{PIXEL}"/></g>
 {signature(sx,sy,ss)}
 """
-    return root(w,h,"Muath Alsulami · معاذ السلمي — Makkah",inside,still)
+    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",inside,still,reprise=True)
 
 
 def closing(mobile,still):
