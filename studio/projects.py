@@ -65,9 +65,10 @@ def model(x,y,r):
 
 def numoo(m):
     w,h=(390,258) if m else (900,228)
-    caption='Request / response'
+    caption='How a prediction reaches the app'
     body=text(20 if m else 34,34,caption,22,PAPER,'serif')
-    body+=text(w-20 if m else w-34,34,'REST',15,PEACH,'mono','end')
+    if not m:
+        body+=text(w-34,34,'REST',15,PEACH,'mono','end')
     a,b,c=(20,199,322) if m else (45,431,743)
     y=101 if m else 95
     iw=124 if m else 186
@@ -84,8 +85,8 @@ def numoo(m):
     body+=reveal(at(b,by,rect(-30,-13,60,26,PANEL,6,MINT)+text(0,5,'Flask',15,MINT,'sans','middle')),2.12)
     body+=draw(f'M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+(48 if m else 64)}',MINT,2.35)
     body+=reveal(at(a+iw/2,y+(48 if m else 64),path('M-4 5 0 0 4 5',MINT)),2.82)
-    body+=reveal(text(w/2,h-19,'Prediction returned to the interface',16,MINT,'sans','middle'),2.65)
-    return w,h,DARK,body,'Numoo • Request and response','A conceptual application sends a request to the Flask API, calls the team model and receives its prediction through the API.'
+    body+=reveal(text(w/2,h-19,'Prediction response',16,MINT,'sans','middle'),2.65)
+    return w,h,DARK,body,'Numoo • Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
 
 def metric_trace(x,y):
     return at(x,y,draw('M0 12h12l6 -7 7 9 8 -15 7 19 8 -8h8','#486c68',.35,2))
@@ -93,7 +94,9 @@ def metric_trace(x,y):
 def ncm(m):
     w,h=(390,264) if m else (900,236)
     bg='#eeebe4'; primary='#30253b'; violet='#644889'; teal='#346a65'
-    body=text(20 if m else 34,34,'Signal paths',22,primary,'serif')+text(w-20 if m else w-34,34,'ILLUSTRATIVE',12,'#675c6a','mono','end')
+    body=text(20 if m else 34,34,'Two signals, one dashboard',22,primary,'serif')
+    if not m:
+        body+=text(w-34,34,'CO-OP LAB DIAGRAM',13,'#675c6a','mono','end')
     if m:
         body+=text(20,69,'Host metrics',16,primary)+text(20,132,'Service logs',16,primary)
         body+=draw('M20 83h16l6 -5 8 8 10 -13 6 10h30',teal,.2)+draw('M20 148h76',violet,.68)
@@ -101,10 +104,14 @@ def ncm(m):
         body+=reveal(logo('loki',107,137,20)+text(135,155,'Loki',18,primary),.87)
         body+=draw('M215 85h32',teal,.75)+reveal(arrow(247,85,teal),1.2)
         body+=reveal(logo('prometheus',256,70,24)+text(287,89,'Prometheus',15,primary),1)
-        body+=draw('M319 104v81q0 8 -8 8h-45',teal,1.48)
-        body+=draw('M171 149h18q10 0 10 10v27',violet,1.3)
-        body+=reveal(logo('grafana',128,194,29)+text(166,216,'Grafana',23,primary,'serif'),1.92)
-        body+=text(20,245,'PromQL for metrics · Loki for logs',15,'#554958')
+        # Both sources enter one junction; the final arrow touches the Grafana capsule.
+        body+=draw('M319 101v62q0 10 -10 10h-94',teal,1.48)
+        body+=draw('M172 149h33q10 0 10 10v14',violet,1.3)
+        body+=reveal('<circle cx="215" cy="173" r="3.5" fill="#493d56"/>',1.85)
+        body+=draw('M215 173v15',primary,1.79)
+        body+=reveal(at(215,188,path('M-4 -5 0 0 4 -5',primary)),2.10)
+        body+=reveal(rect(146,189,138,39,'#fffbf8',8,'#b7aab7')+logo('grafana',158,195,26)+text(195,215,'Grafana',21,primary,'serif'),1.92)
+        body+=text(20,248,'Co-op lab diagram · synthetic signals',15,'#554958')
     else:
         body+=text(35,89,'Host metrics',21,primary)+metric_trace(34,96)
         body+=text(35,162,'Service logs',21,primary)+path('M36 175h28m6 0h13m5 0h21',violet,2)
@@ -125,15 +132,15 @@ def capture(name,x,y,w,h):
 
 def portfolio(m):
     w,h=(390,286) if m else (900,302)
-    body=text(19 if m else 32,34,'A portfolio in two directions',22,PAPER,'serif')
+    body=text(19 if m else 32,34,'Arabic and English layouts' if m else 'One layout, two reading directions',22,PAPER,'serif')
     if m:
         # Interleave rectangular prints rather than shrinking two desktop hero screens to half-width.
-        body+=reveal(capture('ar',18,49,206,120)+text(249,85,'العربية',23,PEACH)+text(249,112,'RTL  ←',16,MUTED,'mono'),.14,'swipe')
+        body+=reveal(capture('ar',18,49,206,120)+text(249,85,'العربية',23,PEACH)+text(249,112,'←  RTL',16,MUTED,'mono'),.14,'swipe')
         body+=reveal(capture('en',166,155,205,119)+text(20,202,'English',22,PAPER,'serif')+text(20,230,'LTR  →',16,MUTED,'mono'),.65,'settle')
     else:
         body+=reveal(capture('ar',31,51,393,211),.14,'swipe')
         body+=reveal(capture('en',476,51,393,211),.55,'settle')
-        body+=text(33,283,'العربية',20,PEACH)+text(424,283,'RTL  ←',15,MUTED,'mono','end')
+        body+=text(33,283,'العربية',20,PEACH)+text(424,283,'←  RTL',15,MUTED,'mono','end')
         body+=text(476,283,'English',21,PAPER,'serif')+text(866,283,'LTR  →',15,MUTED,'mono','end')
         body+=draw('M449 72v178', '#72627d',.25,1)
     return w,h,DARK,body,'The published bilingual portfolio','Captured views of Muath’s published portfolio hero in Arabic dark mode and English light mode.'
