@@ -3,7 +3,7 @@
   <img src="assets/makkah/signature-still.svg" alt="Muath Alsulami · معاذ السلمي. My signature and mountain mark over the Hijaz ridgeline.">
 </picture>
 
-# Muath Alsulami · معاذ السلمي
+# Muath Alsulami · معاذ السلمي
 
 I build web interfaces and Flask APIs that put model predictions in people’s hands. My co-op in Jeddah took me behind the interface, where I used logs and host metrics to understand how services behave.
 
@@ -13,7 +13,10 @@ I build web interfaces and Flask APIs that put model predictions in people’s h
 
 ### Numoo
 
-![Numoo · نمو. An application connects to the team’s models through an API. Python and Flask.](assets/makkah/numoo.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/makkah/numoo-mobile.svg">
+  <img src="assets/makkah/numoo.svg" alt="Numoo · نمو. An application connects to the team’s models through an API. Python and Flask.">
+</picture>
 
 For our university stock-direction forecasting project, I built the user interfaces and the **Python and Flask REST API**. The interface sent a request to the API and displayed the prediction returned by models my teammates trained.
 
@@ -21,7 +24,10 @@ For our university stock-direction forecasting project, I built the user interfa
 
 ### National Center for Meteorology
 
-![الأرصاد · Observability. Stacked monitoring layers and an illustrative signal. Docker, Prometheus and Grafana.](assets/makkah/ncm.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/makkah/ncm-mobile.svg">
+  <img src="assets/makkah/ncm.svg" alt="الأرصاد · Observability. Stacked monitoring layers and an illustrative signal. Docker, Prometheus and Grafana.">
+</picture>
 
 During my **2025 IT co-op in Jeddah**, I worked on a Docker Compose training environment. Node Exporter supplied host metrics to Prometheus. I wrote PromQL queries and used Grafana to inspect those metrics alongside logs from Loki.
 
@@ -29,7 +35,10 @@ During my **2025 IT co-op in Jeddah**, I worked on a Docker Compose training env
 
 ### Bilingual portfolio
 
-![ملف الأعمال · Portfolio. Paired Arabic and English layouts. HTML, CSS, JavaScript and Git.](assets/makkah/portfolio.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/makkah/portfolio-mobile.svg">
+  <img src="assets/makkah/portfolio.svg" alt="ملف الأعمال · Portfolio. Paired Arabic and English layouts. HTML, CSS, JavaScript and Git.">
+</picture>
 
 I built my portfolio in Arabic and English with **HTML, CSS and JavaScript**. Readers can follow each project from the problem to my contribution. The public repository records how the site evolved through Git commits and reviews.
 
@@ -52,4 +61,5 @@ I built my portfolio in Arabic and English with **HTML, CSS and JavaScript**. Re
 - **Professional membership** · Saudi Council of Engineers, Specialist in Artificial Intelligence.
 - **AI fundamentals** · SAMAI, SDAIA, October 2026. [Credential details](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/)
 - **Software Project Management** · Git and GitHub training, Pathy. [Verify certificate](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
+
 
