@@ -1,61 +1,51 @@
-<img src="assets/atelier-signature.svg" alt="An abstract path connects ideas and systems through layered geometric forms." width="1200">
+![Muath Alsulami · معاذ السلمي · Makkah, Saudi Arabia. The Hijaz ridgeline and my signature.](assets/makkah/signature.svg)
 
-# Muath Alsulami
+# Muath Alsulami · معاذ السلمي
 
-**Make it useful. Then make it better.**
+I build web interfaces and Flask APIs that put model predictions in people’s hands. My co-op in Jeddah took me behind the interface, where I used logs and host metrics to understand how services behave.
 
-**Computer Science & AI graduate · Software development · AI integration**
+[Portfolio](https://muathmalsulami.github.io/) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
 
-I build applications that connect useful interfaces, software and intelligent features. I care about the details that make a system understandable, maintainable and ready to use.
+## Selected work · أعمال مختارة
 
-[**Explore my portfolio ↗**](https://muathmalsulami.github.io/learn-git-with-pathy/) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
+### Numoo
 
-## Selected work
+![Numoo · نمو. An application connects to the team’s models through an API. Python and Flask.](assets/makkah/numoo.svg)
 
-### 01 / Personal portfolio
+For our university stock-direction forecasting project, I built the user interfaces and the **Python and Flask REST API**. The interface sent a request to the API and displayed the prediction returned by models my teammates trained.
 
-A bilingual space for documenting my projects and experience. Built with **HTML, CSS and JavaScript**, with Git and GitHub supporting versioned changes, branches and review.
+[Read the Numoo project notes](https://muathmalsulami.github.io/?case=numoo)
 
-[![Screenshot of the published portfolio home page, showing its dark bilingual software and AI portfolio design](assets/portfolio-live.webp)](https://muathmalsulami.github.io/learn-git-with-pathy/)
+### National Center for Meteorology
 
-[Visit the live site ↗](https://muathmalsulami.github.io/learn-git-with-pathy/) · [Read the source ↗](https://github.com/muathmalsulami/learn-git-with-pathy)
+![الأرصاد · Observability. Stacked monitoring layers and an illustrative signal. Docker, Prometheus and Grafana.](assets/makkah/ncm.svg)
 
-### 02 / Numoo — application & AI integration
+During my **2025 IT co-op in Jeddah**, I worked on a Docker Compose training environment. Node Exporter supplied host metrics to Prometheus. I wrote PromQL queries and used Grafana to inspect those metrics alongside logs from Loki.
 
-![Illustration of an application interface, integration layer and model output; not a screenshot](assets/numoo-study.svg)
+[Read the monitoring and logging case study](https://muathmalsulami.github.io/?case=ncm)
 
-*Illustration: application → integration → model output; not a screenshot.*
+### Bilingual portfolio
 
-A university team project exploring stock-direction forecasting. I built application interfaces and the **Python/Flask API layer** that connected the team's models to the application; my contribution did not include training the models.
+![ملف الأعمال · Portfolio. Paired Arabic and English layouts. HTML, CSS, JavaScript and Git.](assets/makkah/portfolio.svg)
 
-**Evidence:** [Project notes in my portfolio ↗](https://muathmalsulami.github.io/learn-git-with-pathy/#work). No public source repository is claimed.
+I built my portfolio in Arabic and English with **HTML, CSS and JavaScript**. Readers can follow each project from the problem to my contribution. The public repository records how the site evolved through Git commits and reviews.
 
-### 03 / Monitoring & observability
+[Explore the portfolio](https://muathmalsulami.github.io/) · [Browse its source and history](https://github.com/muathmalsulami/muathmalsulami.github.io)
 
-![Illustration of connected monitoring, visualization and logging components; not operational data](assets/systems-study.svg)
+## Engineering capabilities · المهارات
 
-*Illustration: a conceptual monitoring workflow; no operational data.*
+| Practice | Where I used it |
+| --- | --- |
+| API integration | **Numoo** · Connected model predictions to an application through Flask endpoints. |
+| Metrics and logs | **NCM co-op** · Queried host metrics in PromQL and explored service logs in Grafana. |
+| Bilingual interfaces | **Portfolio** · Built Arabic and English reading layouts in the browser. |
+| Version control | **Git and GitHub** · Worked through branches, commits and [pull request review](https://github.com/muathmalsulami/muathmalsulami/pull/1). |
 
-During my **2025 IT cooperative training** at the National Center for Meteorology in Jeddah, I worked on a training-environment monitoring and logging setup. I used **Docker Compose, Node Exporter, Prometheus, Grafana and Loki**, including monitoring dashboards and PromQL queries.
+## Education & professional development · المسيرة
 
-**Evidence:** [Training overview in my portfolio ↗](https://muathmalsulami.github.io/learn-git-with-pathy/#journey).
+**2025**　IT cooperative training, National Center for Meteorology, Jeddah.  
+**2026**　Bachelor’s degree, Umm Al-Qura University · **Second Class Honors**.
 
-## How I build
-
-I use Git and GitHub to keep work traceable through commits, branches and pull requests. I also use AI-assisted development tools as part of the workflow, with review and testing of the resulting changes; the portfolio repository discloses its use of OpenAI Codex.
-
-- **Application:** Python · Flask · JavaScript · HTML · CSS · REST/JSON
-- **Systems:** Docker · Prometheus · Grafana · Loki
-- **Workflow:** Git · GitHub
-
-## Education & learning
-
-**B.Sc. Computer Science & Artificial Intelligence** — Umm Al-Qura University, 2026. GPA **3.54/4.00**, Second Class Honors.
-
-**Software Project Management (Git & GitHub)** — Pathy, November 2026 · [Verify certificate ↗](https://learn.pathy.live/certificate/PTHYHCR6WZ3G5Q93)
-
-## Connect
-
-Based in Makkah, Saudi Arabia. I am interested in software development, AI integration and opportunities to keep building useful things.
-
-[Portfolio](https://muathmalsulami.github.io/learn-git-with-pathy/) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
+- **Professional membership** · Saudi Council of Engineers, Specialist in Artificial Intelligence.
+- **AI fundamentals** · SAMAI, SDAIA, October 2026. [Credential details](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/)
+- **Software Project Management** · Git and GitHub training, Pathy. [Verify certificate](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
