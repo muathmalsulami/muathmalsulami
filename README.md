@@ -1,4 +1,7 @@
-![Muath Alsulami · معاذ السلمي · Makkah, Saudi Arabia. The Hijaz ridgeline and my signature.](assets/makkah/signature.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/makkah/signature.svg">
+  <img src="assets/makkah/signature-still.svg" alt="Muath Alsulami · معاذ السلمي. My signature and mountain mark over the Hijaz ridgeline.">
+</picture>
 
 # Muath Alsulami · معاذ السلمي
 
@@ -49,3 +52,4 @@ I built my portfolio in Arabic and English with **HTML, CSS and JavaScript**. Re
 - **Professional membership** · Saudi Council of Engineers, Specialist in Artificial Intelligence.
 - **AI fundamentals** · SAMAI, SDAIA, October 2026. [Credential details](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/)
 - **Software Project Management** · Git and GitHub training, Pathy. [Verify certificate](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
+
