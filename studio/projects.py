@@ -77,11 +77,14 @@ def numoo(m):
     body+=at(b,y+8,reveal(path(f'M{-gap} 0 0 {-gap*.65} {gap} 0 0 {gap*.65}Z',PEACH,2)+text(0,5,'API',15,PEACH,'mono','middle'),.60))
     body+=draw(f'M{a+iw} {y+8}H{b-gap}',PEACH,.48)+reveal(arrow(b-gap-2,y+8,PEACH),.92)
     body+=draw(f'M{b+gap} {y+8}H{c-(33 if m else 59)}',PEACH,.98)+reveal(arrow(c-(35 if m else 61),y+8,PEACH),1.42)
-    by=194 if m else 180
-    body+=draw(f'M{c} {y+48}V{by-12}q0 12 -12 12H{a+iw/2+12}q-12 0 -12 -12v-10',MINT,1.80)
-    body+=reveal(at(a+iw/2,by-22,path('M-4 5 0 0 4 5',MINT)),2.6)
-    body+=text(a+iw/2,y+64,'Application',16,PAPER,'sans','middle')+text(b,y+64,'Flask',16,PAPER,'sans','middle')+text(c,y+64,'Team model',16,PAPER,'sans','middle')
-    body+=reveal(text(w/2,h-19,'Prediction returned to the interface',16,MINT,'sans','middle'),2.45)
+    by=194 if m else 178
+    body+=text(a+iw/2,61,'Application',16,PAPER,'sans','middle')+text(b,61,'Flask',16,PAPER,'sans','middle')+text(c,61,'Team model',16,PAPER,'sans','middle')
+    body+=draw(f'M{c} {y+40}V{by-12}q0 12 -12 12H{b+36}',MINT,1.80)
+    body+=reveal(arrow(b+36,by,MINT,True),2.18)
+    body+=reveal(at(b,by,rect(-30,-13,60,26,PANEL,6,MINT)+text(0,5,'Flask',15,MINT,'sans','middle')),2.12)
+    body+=draw(f'M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+(48 if m else 64)}',MINT,2.35)
+    body+=reveal(at(a+iw/2,y+(48 if m else 64),path('M-4 5 0 0 4 5',MINT)),2.82)
+    body+=reveal(text(w/2,h-19,'Prediction returned to the interface',16,MINT,'sans','middle'),2.65)
     return w,h,DARK,body,'Numoo • Request and response','A conceptual application sends a request to the Flask API, calls the team model and receives its prediction through the API.'
 
 def metric_trace(x,y):

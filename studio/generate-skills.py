@@ -49,7 +49,18 @@ def logo(name,x,y,size):
 
 def panel(index, mobile):
     name,proof,detail,marks,accent=ATLAS[index]
-    w=344 if mobile else 452
+    if mobile:
+        t = .12 + index * .42
+        parts = [line("M0 1H344", accent, t, 1),
+                 text(4, 23, proof, 14, accent, weight=600),
+                 text(3, 52, name, 24, "#fcf6f4", serif=True),
+                 text(4, 78, " · ".join(label for _, label in marks), 16, "#ded1e8")]
+        start = 338 - 28 * len(marks)
+        parts.append(f'<g class="leaf" style="--t:{t+.25}s"><rect x="{start}" y="32" width="{28*len(marks)}" height="29" rx="5" fill="#faf5ef"/>')
+        for j, (key, _) in enumerate(marks):
+            parts.append(logo(key, start+4+28*j, 36, 20))
+        return "".join(parts) + "</g>"
+    w=452
     h=176 if mobile else 174
     time=.12+index*.42
     face="#201831" if index%2 else "#282036"
@@ -72,10 +83,10 @@ def panel(index, mobile):
     return "".join(pieces)
 
 def capabilities(mobile, still):
-    width,height=(368,754) if mobile else (940,376)
+    width,height=(368,390) if mobile else (940,376)
     body=[f'<rect width="{width}" height="{height}" rx="16" fill="#130e20"/>']
     for i in range(4):
-        x,y=(12,12+i*185) if mobile else (12+(i%2)*464,10+(i//2)*182)
+        x,y=(12,9+i*95) if mobile else (12+(i%2)*464,10+(i//2)*182)
         body.append(f'<g transform="translate({x} {y})">{panel(i,mobile)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
 
@@ -108,3 +119,4 @@ if __name__=="__main__":
             for still in (False,True):
                 suffix=("-mobile" if mobile else "")+("-still" if still else "")
                 (OUT/f"{name}{suffix}.svg").write_text(draw(mobile,still),encoding="utf-8",newline="\n")
+

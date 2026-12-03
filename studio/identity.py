@@ -61,8 +61,8 @@ def hero(mobile,still):
         w,h=440,294
         sx,sy,ss=20,190,.71
         ar=name(20,113,32,"arabic",PAPER)
-        en=name(19,163,47,"latin",PAPER)
-        px,py,pw=212,127,237
+        en=name(19,155,41,"latin",PAPER)
+        px,py,pw=223,142,217
         ex,ey,es=15,15,.39
         label_x,label_y,label_size=74,44,15
         arch="M226 294v-80a106 106 0 0 1 212 0v80"
@@ -108,7 +108,7 @@ def closing(mobile,still):
     axis=w*.56
     # A stepped fragment of the imprint links the horizon to the final pen stroke.
     d=f"M8 {y}h{axis-91}l13 -12 13 12h19l10 -10 9 10h18"
-    ink=signature(axis+9,6,.67 if mobile else .79)
+    ink=signature(axis+9,6,.58 if mobile else .79)
     inside=f'<rect width="{w}" height="{h}" rx="16" fill="#171129"/><path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
     return root(w,h,"Muath’s closing signature",inside,still)
 
@@ -124,3 +124,4 @@ def build():
 
 if __name__=="__main__":
     build()
+
