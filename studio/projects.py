@@ -85,7 +85,7 @@ def mobile_numoo():
     body+=reveal(arrow(46,62,MINT),2.68)
     body+=text(16,221,"↓ Request",15,PEACH)
     body+=reveal(rect(101,204,145,25,"#294137",6)+text(174,221,"Prediction received",15,MINT,"sans","middle"),3.18)
-    body+=text(16,247,"Conceptual API flow",14,MUTED)
+    body+=text(16,247,"My work · interface and API",14,MUTED)
     for d,color,t in [("M138 79v23",PEACH,.35),("M138 139v23",PEACH,1.0),("M48 181H32q-8 0 -8 -8v-43q0 -8 8 -8h16",MINT,1.80),("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.52)]:
         body+=packet(d,color,t)
     return w,h,DARK,body,"Numoo integration","The request moves from the interface through Flask to the team model. The prediction returns through Flask to the interface."
@@ -107,7 +107,7 @@ def numoo(m):
     body+=draw(f'M{a+iw} {y+8}H{b-gap}',PEACH,.48)+reveal(arrow(b-gap-2,y+8,PEACH),.92)
     body+=draw(f'M{b+gap} {y+8}H{c-59}',PEACH,.98)+reveal(arrow(c-61,y+8,PEACH),1.42)
     by=178
-    body+=text(a+iw/2,61,'Application',16,PAPER,'sans','middle')+text(b,61,'Flask',16,PAPER,'sans','middle')+text(c,61,'Team model',16,PAPER,'sans','middle')
+    body+=text(a+iw/2,61,'My interface',16,PAPER,'sans','middle')+text(b,61,'My Flask API',16,PAPER,'sans','middle')+text(c,61,'Team model',16,PAPER,'sans','middle')
     body+=draw(f'M{c} {y+40}V{by-12}q0 12 -12 12H{b+36}',MINT,1.80)
     body+=reveal(arrow(b+36,by,MINT,True),2.18)
     body+=reveal(at(b,by,rect(-30,-13,60,26,PANEL,6,MINT)+text(0,5,'Flask',15,MINT,'sans','middle')),2.12)
@@ -163,36 +163,53 @@ def capture(name,x,y,w,h):
     return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/webp;base64,{raster}"/>'
 
 def portfolio(m):
-    w,h=(260,348) if m else (900,302)
-    body=text(13 if m else 32,27 if m else 34,'Finding Numoo' if m else 'Finding Numoo in the bilingual portfolio',20 if m else 22,PAPER,'serif')
-    if m:
-        for y,lang,label,mode,delay in [(43,"search","بحث","Search results",.1),(196,"en","English","Left to right",.65)]:
-            body+=text(13,y+12,label,16,PEACH)+text(247,y+12,mode,14,MUTED,"sans","end")
-            body+=reveal(capture(lang,12,y+20,236,122),delay,"rtl" if lang=="ar" else "ltr")
-            left,right=(248,12) if lang=="ar" else (12,248)
-            body+=draw(f"M{left} {y+143}H{right}",PEACH if lang=="ar" else LAVENDER,delay+.22,2)
-    else:
-        body+=reveal(capture('search',31,51,393,211),.20,'rtl')
-        body+=reveal(capture('en',476,51,393,211),.92,'ltr')
-        body+=text(33,283,'بحث',20,PEACH)+text(424,283,'Search results',15,MUTED,'mono','end')
-        body+=text(476,283,'English',21,PAPER,'serif')+text(866,283,'LTR  →',15,MUTED,'mono','end')
-        body+=draw('M424 263H31',PEACH,.45)+draw('M476 263h393',LAVENDER,1.15)
-    return w,h,DARK,body,'The published bilingual portfolio','A live search for نمو returns Numoo alongside the English portfolio view.'
+    w,h=(260,438) if m else (900,345)
+    body=text(14 if m else 28,28,"Two languages, one portfolio",19 if m else 25,PAPER,"serif")
+    for i,(lang,label) in enumerate([("ar","العربية"),("en","English")]):
+        x,y=(12,42+135*i) if m else (26+i*435,48)
+        width,height=(236,107) if m else (412,172)
+        body+=reveal(capture(lang,x,y,width,height),.25+i*.42,"rtl" if i==0 else "ltr")
+        body+=text(x,y+height+17,label,15,PEACH)
+    x,y=(12,317) if m else (472,245)
+    body+=text(14 if m else 28, y+14 if m else 277,"Search result · نمو",16,MINT)
+    if not m:
+        body+=text(28,303,"Arabic query, bilingual project record",17,MUTED)
+    body+=reveal(capture("search",x,y+22 if m else y,236 if m else 390,90),1.25,"rtl")
+    return w,h,DARK,body,"The bilingual portfolio","Published Arabic and English home views and the Numoo search result."
+
+def exchanges(m):
+    # Small score for replay. One rail per service pair instead of another full card.
+    w,h=(260,316) if m else (900,166)
+    body=""
+    lanes=[
+        ("Numoo","Interface → Flask → model","Prediction",PEACH),
+        ("Scrape","Prometheus → Node Exporter","Host metrics",MINT),
+        ("PromQL","Grafana → Prometheus","Metric series",MINT),
+        ("Log query","Grafana → Loki","Log entries",LAVENDER),
+    ]
+    for i,(title,route,result,color) in enumerate(lanes):
+        x,y=(13,8+i*76) if m else (24+(i%2)*445,7+(i//2)*78)
+        span=230 if m else 395
+        row=text(0,16,title,15,color)+text(span,16,result,14,PAPER,"sans","end")
+        row+=text(0,41,route,15,MUTED)
+        for dy,start,end,delay in [(52,2,span,i*.85),(62,span,2,i*.85+.8)]:
+            d=f"M{start} {dy}H{end}"
+            row+=path(d,"#796c80",1)+arrow(end,dy,color,end<start)+packet(d,color,delay,.65)
+        body+=at(x,y,row)
+    return w,h,DARK,body,"Exchange study","Requests travel right and responses return left. Conceptual flows."
 
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
-    for name,compose in [('numoo',numoo),('ncm',ncm),('portfolio',portfolio)]:
+    for name,compose in [('numoo',numoo),('ncm',ncm),('portfolio',portfolio),('exchanges',exchanges)]:
         for mobile in (False,True):
             args=compose(mobile)
             for animated in (False,True):
                 filename=name+('-mobile' if mobile else '')+('' if animated else '-still')+'.svg'
-                (OUT/filename).write_text(plate(*args,animated),encoding='utf8')
-
-            if name == 'ncm':
-                # Opt-in only. Each packet follows its existing path and delay.
-                cycle = """<style>@media(prefers-reduced-motion:no-preference){
-                .packet{animation:exchange 8s linear var(--delay) infinite}
-                }@keyframes exchange{0%{opacity:0;stroke-dashoffset:.08}
-                1%{opacity:1}8%{opacity:1}10%,100%{opacity:0;stroke-dashoffset:-1}}</style>"""
-                filename = 'ncm-loop' + ('-mobile' if mobile else '') + '.svg'
-                (OUT/filename).write_text(plate(*args, True).replace('</svg>\n', cycle+'</svg>\n'), encoding='utf8')
+                svg=plate(*args,animated)
+                if name == "exchanges" and animated:
+                    cycle="""<style>@media(prefers-reduced-motion:no-preference){
+                    .packet{animation:exchange 8s ease-in-out var(--delay) infinite}
+                    }@keyframes exchange{0%{opacity:0;stroke-dashoffset:.08}
+                    2%,8%{opacity:1}11%,100%{opacity:0;stroke-dashoffset:-1}}</style>"""
+                    svg=svg.removesuffix("</svg>\n")+cycle+"</svg>\n"
+                (OUT/filename).write_text(svg,encoding="utf8",newline="\n")

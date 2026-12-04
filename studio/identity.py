@@ -131,7 +131,7 @@ def signature_replay(still):
   .signature-stroke{{stroke-dasharray:100;animation:pen 16s {EASE} infinite}}
   .signature-tail{{animation-name:tail}}
 }}
-@keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}
+@keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}5%{{stroke-dashoffset:64;opacity:1}}11%{{stroke-dashoffset:19;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}90%{{stroke-dashoffset:-43;opacity:.88}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}
 @keyframes tail{{0%,10%,97%,100%{{stroke-dashoffset:100}}19%,86%{{stroke-dashoffset:0}}}}
 </style>"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="114" '

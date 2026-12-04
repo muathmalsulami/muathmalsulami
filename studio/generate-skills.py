@@ -25,14 +25,14 @@ def motion(still):
     return """<style>@media(prefers-reduced-motion:no-preference){
       .trace{stroke-dasharray:1;animation:trace 1.25s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
       .arrive{animation:arrive .64s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      .packet{animation:transfer 2.8s cubic-bezier(.45,0,.25,1) both}
+      .packet{animation:transfer 3.6s cubic-bezier(.45,0,.25,1) both}
       .piece{animation:assemble 1.25s var(--t,0s) cubic-bezier(.2,.75,.24,1) both}
       .signal{stroke-dasharray:12 100;animation:sweep 2.6s .42s ease-in-out both}
       .imprint{transform-box:fill-box;transform-origin:center;animation:imprint .95s var(--t,0s) ease-out both}
       
       }@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes transfer{0%,8%{transform:translateX(0)}44%,58%{transform:translateX(57px)}92%,100%{transform:translateX(0)}}
+      @keyframes transfer{0%,8%{transform:translateX(0)}40%,65%{transform:translateX(57px)}92%,100%{transform:translateX(0)}}
       @keyframes assemble{from{transform:translateY(-7px);opacity:.2}to{transform:translateY(0);opacity:1}}
       @keyframes sweep{0%{stroke-dashoffset:12;opacity:0}25%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
       @keyframes imprint{from{transform:scale(1.15);opacity:0}to{transform:scale(1);opacity:1}}</style>"""
@@ -73,18 +73,18 @@ def capabilities(mobile,still):
         if not mobile:
             group.append(text(0,72,detail,16,"#d9cddd"))
         paired = mobile and index == 1
-        step=57 if mobile else 80
+        step=73 if mobile else 80
         for j,(key,label) in enumerate(marks):
-            cx=step*j+(19 if mobile else 24)
+            cx=step*j+24
             yy=54 if mobile else 81
             if paired:
                 cx = 15 + (j % 2) * 118
                 yy = 54 + (j // 2) * 37
-                group.append(text(cx+18, yy+18, label, 13, "#f1e6f5"))
+                group.append(text(cx+18, yy+18, label, 14, "#f1e6f5"))
             group.append(f'<rect x="{cx-13}" y="{yy}" width="27" height="27" rx="6" fill="#faf5ef"/>')
             group.append(logo(key,cx-10,yy+3,21))
             if not paired:
-                group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{12 if mobile else 14}" fill="#f1e6f5">{escape(label)}</text>')
+                group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{14}" fill="#f1e6f5">{escape(label)}</text>')
         group.append(f'<path d="M0 {unit-5+(30 if paired else 0)}h{234 if mobile else 418}" stroke="#53415c"/>')
         body.append(f'<g transform="translate({x} {y})">{"".join(group)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
@@ -98,8 +98,15 @@ def journey(mobile,still):
         ("JUN 2026","Artificial Intelligence","Umm Al-Qura · Second Class Honors"),
         ("OCT 2026","Professional classification","Saudi Council of Engineers · Specialist"),
         ("OCT–NOV 2026","Further training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
+    if mobile:
+        body.append(line("M8 27V282", "#a48b83", .1, 1.5))
+    else:
+        body.append(line("M481 24V15H929V107H15V126", "#a48b83", .75, 1.2))
+        body.append(line("M15 24V7H481V24", "#a48b83", .1, 1.2))
+        body.append(line("M15 126V113H481V126", "#a48b83", 1.4, 1.2))
     for i,(date,title,*lines) in enumerate(entries):
         x,y=(15,16+i*85) if mobile else (22+(i%2)*466,14+(i//2)*102)
+        body.append(f'<circle cx="{x-7}" cy="{y+10}" r="3" fill="{plum}"/>')
         limit=224 if mobile else 424
         body.append(f'<g transform="translate({x} {y})">')
         body.extend([text(0,12,date,12 if mobile else 14,plum,weight=700,mono=True),
