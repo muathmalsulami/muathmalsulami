@@ -10,7 +10,7 @@ PIXEL = b64encode((SOURCE / "pixel-muath.webp").read_bytes()).decode()
 
 
 def paths(name):
-    svg = (SOURCE / f"{name}.svg").read_text()
+    svg = (SOURCE / f"{name}.svg").read_text(encoding="utf8")
     return svg.split(">", 1)[1].rsplit("</svg>", 1)[0]
 
 

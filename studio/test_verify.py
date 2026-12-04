@@ -1,6 +1,7 @@
 """Regression cases for Markdown formatting and SVG disclosure placement."""
 import unittest
 from verify import ROOT, verify
+from verify_encoding import verify_bytes, verify_sources
 
 
 class ProfileContract(unittest.TestCase):
@@ -29,6 +30,26 @@ class ProfileContract(unittest.TestCase):
     def test_lost_deployment_evidence(self):
         with self.assertRaisesRegex(SystemExit, "missing evidence link"):
             verify(self.change_once("/pages.yml", "/unrelated.yml"))
+
+
+class EncodingContract(unittest.TestCase):
+    def test_repository_sources_and_assets(self):
+        verify_sources()
+
+    def test_valid_bilingual_text(self):
+        verify_bytes("معاذ السلمي · Numoo → نمو".encode("utf8"), "clean.svg")
+
+    def test_invalid_utf8(self):
+        with self.assertRaisesRegex(ValueError, "invalid UTF-8"):
+            verify_bytes(b"bad \xff", "source.py")
+
+    def test_valid_utf8_with_damaged_characters(self):
+        for glyph in "’↓·•→ن":
+            for codec in ("cp1256", "latin1"):
+                with self.subTest(glyph=glyph, codec=codec):
+                    damaged = glyph.encode("utf8").decode(codec).encode("utf8")
+                    with self.assertRaisesRegex(ValueError, "suspected mojibake"):
+                        verify_bytes(damaged, "generated.svg")
 
 
 if __name__ == "__main__":

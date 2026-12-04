@@ -74,7 +74,7 @@ def model(x,y,r):
 
 def mobile_numoo():
     w,h=260,258
-    body=text(14,27,"A predictionâ€™s round trip",20,PAPER,"serif")
+    body=text(14,27,"A prediction’s round trip",20,PAPER,"serif")
     x=48
     for y,label,col,delay in [(62,"Application interface",PEACH,.1),(122,"Flask REST API",PEACH,.6),(182,"Team model",LAVENDER,1.1)]:
         body+=reveal(rect(x,y-17,180,31,PANEL,7,"#736281")+text(138,y+4,label,15,col,"sans","middle"),delay)
@@ -84,9 +84,9 @@ def mobile_numoo():
     body+=reveal(arrow(46,122,MINT),2.15)
     body+=draw("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.25)
     body+=reveal(arrow(46,62,MINT),2.68)
-    body+=text(16,221,"â†“ Request",15,PEACH)
+    body+=text(16,221,"↓ Request",15,PEACH)
     body+=reveal(rect(101,204,145,25,"#294137",6)+text(174,221,"Prediction received",15,MINT,"sans","middle"),3.18)
-    body+=text(16,247,"My interface and API آ· schematic",14,MUTED)
+    body+=text(16,247,"My interface and API · schematic",14,MUTED)
     for d,color,t in [("M138 79v23",PEACH,.35),("M138 139v23",PEACH,1.0),("M48 181H32q-8 0 -8 -8v-43q0 -8 8 -8h16",MINT,1.80),("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.52)]:
         body+=packet(d,color,t)
     body+=draw("M214 60l3 3 6-7",MINT,3.23,2)
@@ -119,7 +119,7 @@ def numoo(m):
     for d,color,t in [(f"M{a+iw} {y+8}H{b-gap}",PEACH,.38),(f"M{b+gap} {y+8}H{c-59}",PEACH,1.02),(f"M{c} {y+40}V{by-12}q0 12 -12 12H{b+36}",MINT,1.80),(f"M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+64}",MINT,2.54)]:
         body+=packet(d,color,t)
     body+=draw(f"M{a+iw-29} {y+42}l4 4 8-9",MINT,3.35,2)
-    return w,h,DARK,body,'Numoo â€¢ Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
+    return w,h,DARK,body,'Numoo • Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
 
 def exchange(x,y,width,actor,target,request,response,tint,delay,icon,kind):
     # Arrowheads identify the caller and responder even when motion is disabled.
@@ -148,7 +148,7 @@ def ncm(m):
     body=rect(0,0,w,47 if m else 52,"#342a3a",12)
     body+=text(14 if m else 28,28 if m else 35,"Reading metrics and logs",20 if m else 26,"#fcf6f4","serif")
     if not m:
-        body+=text(874,35,"CO-OP LAB آ· CONCEPTUAL",14,"#e0ccdb","mono","end")
+        body+=text(874,35,"CO-OP LAB · CONCEPTUAL",14,"#e0ccdb","mono","end")
     lanes=[
         ("Prometheus","Node Exporter","Scrape request","Host metrics","#38695e",.10,"prometheus","sample"),
         ("Grafana","Prometheus","PromQL query","Metric series","#38695e",1.18,"grafana","series"),
@@ -188,10 +188,10 @@ def exchanges(m):
     w,h=(260,316) if m else (900,166)
     body=""
     lanes=[
-        ("Numoo","Interface â†’ Flask â†’ model","Prediction",PEACH),
-        ("Scrape","Prometheus â†’ Node Exporter","Host metrics",MINT),
-        ("PromQL","Grafana â†’ Prometheus","Metric series",MINT),
-        ("Log query","Grafana â†’ Loki","Log entries",LAVENDER),
+        ("Numoo","Interface → Flask → model","Prediction",PEACH),
+        ("Scrape","Prometheus → Node Exporter","Host metrics",MINT),
+        ("PromQL","Grafana → Prometheus","Metric series",MINT),
+        ("Log query","Grafana → Loki","Log entries",LAVENDER),
     ]
     for i,(title,route,result,color) in enumerate(lanes):
         x,y=(13,8+i*76) if m else (24+(i%2)*445,7+(i//2)*78)

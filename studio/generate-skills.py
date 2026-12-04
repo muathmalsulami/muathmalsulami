@@ -41,7 +41,7 @@ def line(d, color, time, width=1.6):
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" pathLength="1" class="trace" style="--t:{time}s"/>'
 
 def logo(name,x,y,size):
-    source=(STUDIO/"skill-marks"/f"{name}.svg").read_text()
+    source=(STUDIO/"skill-marks"/f"{name}.svg").read_text(encoding="utf8")
     view=re.search(r'viewBox="([^"]+)"',source)[1]
     body=source[source.index(">",source.index("<svg"))+1:source.rindex("</svg>")]
     body=re.sub(r"<title>.*?</title>", "",body,flags=re.S)
