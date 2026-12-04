@@ -22,6 +22,9 @@ parser.feed(readme)
 expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing", "signature-replay"}
 found = {Path(picture[-1]["src"]).stem.removesuffix("-still") for picture in parser.pictures}
 assert len(parser.pictures) == len(expected) and found == expected
+assert readme.index("<summary>View repeating signature</summary>") < readme.index("## Selected work")
+for preview in re.findall(r"\]\((evidence/mastery/[^)]+\.gif)\)", readme):
+    assert (root / preview).read_bytes().startswith(b"GIF"), preview
 for picture in parser.pictures:
     replay = picture[-1]["src"].endswith("/signature-replay-still.svg")
     assert len(picture) == (2 if replay else 4) and picture[-1]["alt"].strip()

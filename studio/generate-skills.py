@@ -15,13 +15,6 @@ ATLAS = [
     ("Development workflow", "Portfolio · reviewed changes", "Trace a change from commit to deployment.", [
         ("git", "Git"), ("github", "GitHub")], "#ccb0f6"),
 ]
-MILESTONES = [
-    ("2025", "IT co-op", "National Center", "for Meteorology"),
-    ("JUN 2026", "Graduation", "Umm Al-Qura University", "Second Class Honors"),
-    ("OCT 2026", "Classification", "Saudi Council of Engineers", "AI specialist"),
-    ("OCT–NOV 2026", "Training", "SAMAI · AI fundamentals", "Pathy · Git and GitHub"),
-]
-
 def text(x, y, label, size, color, *, serif=False, weight=400, mono=False):
     family = "Georgia,serif" if serif else ("ui-monospace,Consolas,monospace" if mono else "Arial,sans-serif")
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}">{escape(label)}</text>'

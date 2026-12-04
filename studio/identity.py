@@ -60,18 +60,18 @@ def root(w,h,title,inside,still,opening=False):
 
 def hero(mobile,still):
     if mobile:
-        w,h=320,285
+        w,h=320,292
         sx,sy,ss=13,211,.47
         ar=name(15,133,33,"arabic",PAPER)
         en=name(14,172,44,"latin",PAPER)
-        px,py,pw=145,168,175
+        px,py,pw=151,181,165
         ex,ey,es=12,12,.41
         label = ('<text x="74" y="25" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
                  '<tspan>Software Engineering</tspan>'
                  '<tspan x="74" dy="23">AI Integration</tspan>'
                  '<tspan x="74" dy="23">Systems Observability</tspan></text>')
-        arch="M154 285v-34a82 82 0 0 1 164 0v34"
-        arc="M164 285v-34a72 72 0 0 1 144 0v34"
+        arch="M154 292v-34a82 82 0 0 1 164 0v34"
+        arc="M164 292v-34a72 72 0 0 1 144 0v34"
         guide="M15 193h108"
         mx,my,mw,mh=9,85,197,59
     else:
@@ -117,6 +117,8 @@ def closing(mobile,still):
     d=f"M8 {y}h{axis-91}l13 -12 13 12h19l10 -10 9 10h18"
     ink=signature(axis+9,6,.58 if mobile else .79)
     inside=f'<rect width="{w}" height="{h}" rx="16" fill="#171129"/><path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
+    if not still:
+        inside += '<style>@media(prefers-reduced-motion:no-preference){.signature-stroke{animation:none;stroke-dashoffset:0}.signature-tail{animation:ink 1.35s .42s ease-out both}}</style>'
     return root(w,h,"Muath’s closing signature",inside,still)
 
 
