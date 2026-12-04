@@ -1,0 +1,228 @@
+[
+  {
+    "stage": "before",
+    "name": "numoo-mobile-still.svg",
+    "width": 254,
+    "outside": [
+      {
+        "s": "A predictionâ€™s round trip",
+        "l": 12.683624267578125,
+        "r": 263.2304992675781
+      }
+    ],
+    "title": {
+      "s": "A predictionâ€™s round trip",
+      "l": 12.683624267578125,
+      "r": 263.2304992675781
+    }
+  },
+  {
+    "stage": "after",
+    "name": "capabilities-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "capabilities-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "capabilities-still.svg",
+    "width": 940,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "capabilities.svg",
+    "width": 940,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "closing-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "closing-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "closing-still.svg",
+    "width": 960,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "closing.svg",
+    "width": 960,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "exchanges-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "exchanges-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "exchanges-still.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "exchanges.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "hero-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "hero-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "hero-still.svg",
+    "width": 960,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "hero.svg",
+    "width": 960,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "journey-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "journey-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "journey-still.svg",
+    "width": 940,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "journey.svg",
+    "width": 940,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "ncm-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "ncm-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "ncm-still.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "ncm.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "numoo-mobile-still.svg",
+    "width": 254,
+    "outside": [],
+    "title": {
+      "s": "A prediction’s round trip",
+      "l": 12.683624267578125,
+      "r": 226.85549926757812
+    }
+  },
+  {
+    "stage": "after",
+    "name": "numoo-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "numoo-still.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "numoo.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "portfolio-mobile-still.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "portfolio-mobile.svg",
+    "width": 254,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "portfolio-still.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "portfolio.svg",
+    "width": 900,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "signature-replay-still.svg",
+    "width": 320,
+    "outside": []
+  },
+  {
+    "stage": "after",
+    "name": "signature-replay.svg",
+    "width": 320,
+    "outside": []
+  }
+]

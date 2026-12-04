@@ -1,0 +1,364 @@
+{
+  "ref": "f45fe26198f765343a2bc691380ea19e01d4bc3b",
+  "results": [
+    {
+      "w": 320,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 254,
+      "scroll": 254,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 320,
+      "scheme": "light",
+      "blocked": false,
+      "width": 254,
+      "scroll": 254,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 375,
+      "scheme": "light",
+      "blocked": false,
+      "width": 309,
+      "scroll": 309,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 375,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 309,
+      "scroll": 309,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 390,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 324,
+      "scroll": 324,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 390,
+      "scheme": "light",
+      "blocked": false,
+      "width": 324,
+      "scroll": 324,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true,
+      "violations": []
+    },
+    {
+      "w": 430,
+      "scheme": "light",
+      "blocked": false,
+      "width": 364,
+      "scroll": 364,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 430,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 364,
+      "scroll": 364,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 768,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 670,
+      "scroll": 670,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 768,
+      "scheme": "light",
+      "blocked": false,
+      "width": 670,
+      "scroll": 670,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1024,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 605,
+      "scroll": 605,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1024,
+      "scheme": "light",
+      "blocked": false,
+      "width": 605,
+      "scroll": 605,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1440,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 1012,
+      "scroll": 1012,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1440,
+      "scheme": "light",
+      "blocked": false,
+      "width": 1012,
+      "scroll": 1012,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1920,
+      "scheme": "light",
+      "blocked": false,
+      "width": 1012,
+      "scroll": 1012,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 1920,
+      "scheme": "dark",
+      "blocked": false,
+      "width": 1012,
+      "scroll": 1012,
+      "theme": "rgb(13, 17, 23)",
+      "images": [
+        "hero-still.svg",
+        "signature-replay-still.svg",
+        "numoo-still.svg",
+        "ncm-still.svg",
+        "exchanges-still.svg",
+        "portfolio-still.svg",
+        "capabilities-still.svg",
+        "journey-still.svg",
+        "closing-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true
+    },
+    {
+      "w": 390,
+      "scheme": "light",
+      "blocked": true,
+      "width": 324,
+      "scroll": 324,
+      "theme": "rgb(255, 255, 255)",
+      "images": [
+        "hero-mobile-still.svg",
+        "signature-replay-still.svg",
+        "numoo-mobile-still.svg",
+        "ncm-mobile-still.svg",
+        "exchanges-mobile-still.svg",
+        "portfolio-mobile-still.svg",
+        "capabilities-mobile-still.svg",
+        "journey-mobile-still.svg",
+        "closing-mobile-still.svg"
+      ],
+      "heading": "",
+      "keyboard": true,
+      "violations": []
+    }
+  ]
+}

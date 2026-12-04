@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify responsive and accessible artwork
-        run: python3 studio/verify.py
+        run: |
+          python3 studio/verify.py
+          python3 studio/test_verify.py
       - name: Rebuild artwork and check for drift
         run: |
           python3 studio/identity.py

@@ -1,0 +1,20 @@
+{
+  "sampled_contrast": {
+    "NCM text": 12.53,
+    "NCM metric line": 5.43,
+    "NCM log line": 6.42,
+    "Capability title": 15.36,
+    "Capability tool label": 13.19,
+    "Journey text": 14.6
+  },
+  "svg_bytes": {
+    "desktop": {
+      "db750b5": 174789,
+      "df1963f": 178675
+    },
+    "mobile": {
+      "db750b5": 172351,
+      "df1963f": 176229
+    }
+  }
+}

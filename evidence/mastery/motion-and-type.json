@@ -1,0 +1,512 @@
+{
+  "text": [
+    {
+      "card": "hero",
+      "labels": [
+        {
+          "text": "Software EngineeringAI IntegrationSystems Observability",
+          "px": 15.08
+        }
+      ]
+    },
+    {
+      "card": "numoo",
+      "labels": [
+        {
+          "text": "A prediction’s round trip",
+          "px": 19.54
+        },
+        {
+          "text": "Application interface",
+          "px": 14.65
+        },
+        {
+          "text": "Flask REST API",
+          "px": 14.65
+        },
+        {
+          "text": "Team model",
+          "px": 14.65
+        },
+        {
+          "text": "↓ Request",
+          "px": 14.65
+        },
+        {
+          "text": "Prediction received",
+          "px": 14.65
+        },
+        {
+          "text": "Conceptual API flow",
+          "px": 13.68
+        }
+      ]
+    },
+    {
+      "card": "ncm",
+      "labels": [
+        {
+          "text": "Reading metrics and logs",
+          "px": 19.54
+        },
+        {
+          "text": "Prometheus",
+          "px": 14.65
+        },
+        {
+          "text": "Node Exporter",
+          "px": 14.65
+        },
+        {
+          "text": "Scrape request",
+          "px": 13.68
+        },
+        {
+          "text": "Host metrics",
+          "px": 13.68
+        },
+        {
+          "text": "Grafana",
+          "px": 14.65
+        },
+        {
+          "text": "Prometheus",
+          "px": 14.65
+        },
+        {
+          "text": "PromQL query",
+          "px": 13.68
+        },
+        {
+          "text": "Metric series",
+          "px": 13.68
+        },
+        {
+          "text": "Grafana",
+          "px": 14.65
+        },
+        {
+          "text": "Loki",
+          "px": 14.65
+        },
+        {
+          "text": "Log query",
+          "px": 13.68
+        },
+        {
+          "text": "Matching log entries",
+          "px": 13.68
+        },
+        {
+          "text": "Conceptual co-op lab diagram",
+          "px": 13.68
+        }
+      ]
+    },
+    {
+      "card": "portfolio",
+      "labels": [
+        {
+          "text": "Bilingual layouts",
+          "px": 19.54
+        },
+        {
+          "text": "العربية",
+          "px": 15.63
+        },
+        {
+          "text": "Right to left",
+          "px": 13.68
+        },
+        {
+          "text": "English",
+          "px": 15.63
+        },
+        {
+          "text": "Left to right",
+          "px": 13.68
+        }
+      ]
+    },
+    {
+      "card": "capabilities",
+      "labels": [
+        {
+          "text": "Numoo · academic capstone",
+          "px": 13
+        },
+        {
+          "text": "AI & data",
+          "px": 23
+        },
+        {
+          "text": "Python",
+          "px": 12
+        },
+        {
+          "text": "Flask",
+          "px": 12
+        },
+        {
+          "text": "Portfolio · published site",
+          "px": 13
+        },
+        {
+          "text": "Software engineering",
+          "px": 23
+        },
+        {
+          "text": "HTML",
+          "px": 12
+        },
+        {
+          "text": "CSS",
+          "px": 12
+        },
+        {
+          "text": "JavaScript",
+          "px": 12
+        },
+        {
+          "text": "NCM · practical co-op",
+          "px": 13
+        },
+        {
+          "text": "Systems & observability",
+          "px": 23
+        },
+        {
+          "text": "Docker",
+          "px": 12
+        },
+        {
+          "text": "Prometheus",
+          "px": 12
+        },
+        {
+          "text": "Grafana",
+          "px": 12
+        },
+        {
+          "text": "Loki",
+          "px": 12
+        },
+        {
+          "text": "Portfolio · reviewed changes",
+          "px": 13
+        },
+        {
+          "text": "Development workflow",
+          "px": 23
+        },
+        {
+          "text": "Git",
+          "px": 12
+        },
+        {
+          "text": "GitHub",
+          "px": 12
+        }
+      ]
+    },
+    {
+      "card": "journey",
+      "labels": [
+        {
+          "text": "APR–JUL 2025",
+          "px": 12
+        },
+        {
+          "text": "Systems in practice",
+          "px": 20
+        },
+        {
+          "text": "IT co-op · NCM, Jeddah",
+          "px": 12.5
+        },
+        {
+          "text": "JUN 2026",
+          "px": 12
+        },
+        {
+          "text": "Artificial Intelligence",
+          "px": 20
+        },
+        {
+          "text": "Umm Al-Qura · Second Class Honors",
+          "px": 12.5
+        },
+        {
+          "text": "OCT 2026",
+          "px": 12
+        },
+        {
+          "text": "Professional classification",
+          "px": 20
+        },
+        {
+          "text": "Saudi Council of Engineers · Specialist",
+          "px": 12.5
+        },
+        {
+          "text": "OCT–NOV 2026",
+          "px": 12
+        },
+        {
+          "text": "Further training",
+          "px": 20
+        },
+        {
+          "text": "SAMAI · AI fundamentals",
+          "px": 12.5
+        },
+        {
+          "text": "Pathy · Git and GitHub",
+          "px": 12.5
+        }
+      ]
+    },
+    {
+      "card": "closing",
+      "labels": []
+    },
+    {
+      "card": "signature-replay",
+      "labels": []
+    }
+  ],
+  "samples": {
+    "5": [
+      {
+        "card": "hero",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "numoo",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "ncm",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "portfolio",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "capabilities",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "journey",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "closing",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "signature-replay",
+        "state": {
+          "running": 2,
+          "ink": "0px"
+        }
+      }
+    ],
+    "15": [
+      {
+        "card": "hero",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "numoo",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "ncm",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "portfolio",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "capabilities",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "journey",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "closing",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "signature-replay",
+        "state": {
+          "running": 2,
+          "ink": "0.468736px"
+        }
+      }
+    ],
+    "30": [
+      {
+        "card": "hero",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "numoo",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "ncm",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "portfolio",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "capabilities",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "journey",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "closing",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "signature-replay",
+        "state": {
+          "running": 2,
+          "ink": "10.787px"
+        }
+      }
+    ],
+    "60": [
+      {
+        "card": "hero",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "numoo",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "ncm",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "portfolio",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "capabilities",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "journey",
+        "state": {
+          "running": 0,
+          "ink": null
+        }
+      },
+      {
+        "card": "closing",
+        "state": {
+          "running": 0,
+          "ink": "0px"
+        }
+      },
+      {
+        "card": "signature-replay",
+        "state": {
+          "running": 2,
+          "ink": "-99.0742px"
+        }
+      }
+    ]
+  }
+}
