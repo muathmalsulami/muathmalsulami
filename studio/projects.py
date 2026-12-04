@@ -31,6 +31,10 @@ def reveal(content,delay,style='lift'):
 def draw(d,color,delay,thickness=2.4):
     return path(d,color,thickness,f'pathLength="1" class="draw" style="--delay:{delay}s"')
 
+def packet(d, color, delay, duration=.7, pattern=".06 1"):
+    # One short lit segment traverses the real connection, then clears it.
+    return path(d,color,5,f'opacity="0" pathLength="1" stroke-dasharray="{pattern}" class="packet" style="--delay:{delay}s;--duration:{duration}s"')
+
 def arrow(x,y,color,left=False):
     return at(x,y,path('M5 -4 0 0 5 4' if left else 'M-5 -4 0 0 -5 4',color,2.2))
 
@@ -41,12 +45,16 @@ def logo(name,x,y,size):
 def plate(w,h,bg,body,title,desc,animated):
     css='' if not animated else """<style>@media(prefers-reduced-motion:no-preference){
     .lift{animation:rise .72s cubic-bezier(.2,.75,.24,1) var(--delay) both}
-    .swipe{animation:sheet .95s cubic-bezier(.2,.75,.24,1) var(--delay) both}
-    .settle{animation:settle .95s cubic-bezier(.2,.75,.24,1) var(--delay) both}
+    .packet{animation:transit var(--duration) cubic-bezier(.3,.03,.6,.98) var(--delay) both}
+    .rtl,.ltr{transform-box:fill-box}
+    .rtl{animation:readRTL 1.45s cubic-bezier(.2,.75,.24,1) var(--delay) both}
+    .ltr{animation:readLTR 1.45s cubic-bezier(.2,.75,.24,1) var(--delay) both}
+
     .draw{stroke-dasharray:1;animation:ink .85s cubic-bezier(.35,.09,.24,1) var(--delay) both}
     }@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes sheet{from{opacity:.1;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes settle{from{opacity:.12;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes transit{0%{opacity:0;stroke-dashoffset:.08}12%{opacity:1}86%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
+    @keyframes readRTL{from{clip-path:inset(0 0 0 97%)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes readLTR{from{clip-path:inset(0 97% 0 0)}to{clip-path:inset(0 0 0 0)}}
     @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}</style>"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">{title}</title><desc id="desc">{desc}</desc>{css}{rect(0,0,w,h,bg,16)}{body}</svg>\n')
 
@@ -55,7 +63,7 @@ def interface(x,y):
     shell=rect(0,0,w,h,"#251e36",10,"#8a7599")+path(f'M0 21H{w}',"#66576f",1)
     shell+=rect(10,9,28,3,PEACH,1.5)+rect(11,32,w*.41,4,"#a79aae",2)
     shell+=rect(11,41,w*.24,3,"#6e607f",1.5)
-    shell+=reveal(rect(11,h-21,w-22,12,"#373044",3)+path(f'M18 {h-15}h{w*.46}',MINT,2.1),2.8)
+    shell+=reveal(rect(11,h-29,w-22,23,"#294137",5)+text(19,h-12,"Prediction received",15,MINT),3.2)
     return at(x,y,reveal(shell,.12))
 
 def model(x,y,r):
@@ -64,7 +72,7 @@ def model(x,y,r):
     return at(x,y,reveal(rings,1.18))
 
 def mobile_numoo():
-    w,h=260,236
+    w,h=260,258
     body=text(14,27,"A prediction’s round trip",20,PAPER,"serif")
     x=48
     for y,label,col,delay in [(62,"Application interface",PEACH,.1),(122,"Flask REST API",PEACH,.6),(182,"Team model",LAVENDER,1.1)]:
@@ -75,7 +83,11 @@ def mobile_numoo():
     body+=reveal(arrow(46,122,MINT),2.15)
     body+=draw("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.25)
     body+=reveal(arrow(46,62,MINT),2.68)
-    body+=text(16,222,"↓ Request",15,PEACH)+text(242,222,"↑ Prediction",15,MINT,"sans","end")
+    body+=text(16,221,"↓ Request",15,PEACH)
+    body+=reveal(rect(101,204,145,25,"#294137",6)+text(174,221,"Prediction received",15,MINT,"sans","middle"),3.18)
+    body+=text(16,247,"Conceptual API flow",14,MUTED)
+    for d,color,t in [("M138 79v23",PEACH,.35),("M138 139v23",PEACH,1.0),("M48 181H32q-8 0 -8 -8v-43q0 -8 8 -8h16",MINT,1.80),("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.52)]:
+        body+=packet(d,color,t)
     return w,h,DARK,body,"Numoo integration","The request moves from the interface through Flask to the team model. The prediction returns through Flask to the interface."
 
 def numoo(m):
@@ -84,8 +96,7 @@ def numoo(m):
     w,h=900,228
     caption='How a prediction reaches the app'
     body=text(34,34,caption,22,PAPER,'serif')
-    if not m:
-        body+=text(w-34,34,'REST',15,PEACH,'mono','end')
+    body+=text(w-34,34,'CONCEPTUAL API FLOW',15,PEACH,'mono','end')
     a,b,c=45,431,743
     y=95
     iw=186
@@ -103,12 +114,16 @@ def numoo(m):
     body+=draw(f'M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+64}',MINT,2.35)
     body+=reveal(at(a+iw/2,y+64,path('M-4 5 0 0 4 5',MINT)),2.82)
     body+=reveal(text(w/2,h-19,'Prediction response',16,MINT,'sans','middle'),2.65)
+    for d,color,t in [(f"M{a+iw} {y+8}H{b-gap}",PEACH,.38),(f"M{b+gap} {y+8}H{c-59}",PEACH,1.02),(f"M{c} {y+40}V{by-12}q0 12 -12 12H{b+36}",MINT,1.80),(f"M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+64}",MINT,2.54)]:
+        body+=packet(d,color,t)
     return w,h,DARK,body,'Numoo • Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
 
-def exchange(x,y,width,actor,target,request,response,tint,delay,icon):
+def exchange(x,y,width,actor,target,request,response,tint,delay,icon,kind):
     # Arrowheads identify the caller and responder even when motion is disabled.
     ink="#30253b"
     left,right=12,width-12
+    # The return paths distinguish an individual sample, a series and log records.
+    shapes={"sample":".016 .026 .016 .026 .016 1","series":".04 .018 .028 .018 .014 1","logs":".09 .02 .045 1"}
     content=logo(icon,left,0,20)
     content+=text(left+25,16,actor,15,ink)+text(right,16,target,15,ink,"sans","end")
     for baseline,label,start,end,colour,t in [
@@ -118,21 +133,24 @@ def exchange(x,y,width,actor,target,request,response,tint,delay,icon):
         content+=text(width/2,baseline-7,label,14,colour,"sans","middle")
         content+=draw(f"M{start} {baseline}H{end}",colour,t,1.7)
         content+=reveal(arrow(end,baseline,colour,end<start),t+.28)
+    content+=packet(f"M{left} 47H{right}",tint,delay+.15,.62)
+    content+=packet(f"M{right} 78H{left}",ink,delay+.85,.78,shapes[kind])
     return at(x,y,content)
 
 def ncm(m):
     w,h=(260,363) if m else (900,190)
     primary="#30253b"
-    body=text(14 if m else 28,28 if m else 35,"Reading metrics and logs",20 if m else 26,primary,"serif")
+    body=rect(0,0,w,47 if m else 52,"#342a3a",12)
+    body+=text(14 if m else 28,28 if m else 35,"Reading metrics and logs",20 if m else 26,"#fcf6f4","serif")
     if not m:
-        body+=text(874,35,"CO-OP LAB · CONCEPTUAL",14,"#675c6a","mono","end")
+        body+=text(874,35,"CO-OP LAB · CONCEPTUAL",14,"#e0ccdb","mono","end")
     lanes=[
-        ("Prometheus","Node Exporter","Scrape request","Host metrics","#38695e",.15,"prometheus"),
-        ("Grafana","Prometheus","PromQL query","Metric series","#38695e",.75,"grafana"),
-        ("Grafana","Loki","Log query","Matching log entries","#694784",1.25,"grafana"),
+        ("Prometheus","Node Exporter","Scrape request","Host metrics","#38695e",.10,"prometheus","sample"),
+        ("Grafana","Prometheus","PromQL query","Metric series","#38695e",1.18,"grafana","series"),
+        ("Grafana","Loki","Log query","Matching log entries","#694784",2.25,"grafana","logs"),
     ]
     for i,lane in enumerate(lanes):
-        x,y,width=(5,46+i*99,250) if m else (18+i*293,68,278)
+        x,y,width=(5,52+i*97,250) if m else (18+i*293,68,278)
         body+=exchange(x,y,width,*lane)
         if i<2:
             body+=path(f"M17 {y+89}h226" if m else f"M{x+285} 62v98","#c8c0c6",1)
@@ -149,13 +167,16 @@ def portfolio(m):
     body=text(13 if m else 32,27 if m else 34,'Bilingual layouts' if m else 'One layout, two reading directions',20 if m else 22,PAPER,'serif')
     if m:
         for y,lang,label,mode,delay in [(43,"ar","العربية","Right to left",.1),(196,"en","English","Left to right",.65)]:
-            body+=reveal(text(13,y+12,label,16,PEACH)+text(247,y+12,mode,14,MUTED,"sans","end")+capture(lang,12,y+20,236,122),delay,"swipe" if lang=="ar" else "settle")
+            body+=text(13,y+12,label,16,PEACH)+text(247,y+12,mode,14,MUTED,"sans","end")
+            body+=reveal(capture(lang,12,y+20,236,122),delay,"rtl" if lang=="ar" else "ltr")
+            left,right=(248,12) if lang=="ar" else (12,248)
+            body+=draw(f"M{left} {y+143}H{right}",PEACH if lang=="ar" else LAVENDER,delay+.22,2)
     else:
-        body+=reveal(capture('ar',31,51,393,211),.14,'swipe')
-        body+=reveal(capture('en',476,51,393,211),.55,'settle')
+        body+=reveal(capture('ar',31,51,393,211),.20,'rtl')
+        body+=reveal(capture('en',476,51,393,211),.92,'ltr')
         body+=text(33,283,'العربية',20,PEACH)+text(424,283,'←  RTL',15,MUTED,'mono','end')
         body+=text(476,283,'English',21,PAPER,'serif')+text(866,283,'LTR  →',15,MUTED,'mono','end')
-        body+=draw('M449 72v178', '#72627d',.25,1)
+        body+=draw('M424 263H31',PEACH,.45)+draw('M476 263h393',LAVENDER,1.15)
     return w,h,DARK,body,'The published bilingual portfolio','Captured views of Muath’s published portfolio hero in Arabic dark mode and English light mode.'
 
 if __name__=='__main__':

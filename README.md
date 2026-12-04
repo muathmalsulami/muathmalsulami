@@ -7,7 +7,7 @@
 
 # Muath Alsulami · معاذ السلمي
 
-I graduated from **Umm Al-Qura University in Artificial Intelligence with Second Class Honors**. In my capstone I built the software that delivered our team’s predictions. During my co-op I followed metrics and logs to see what the software was doing.
+I studied **Artificial Intelligence at Umm Al-Qura University** and graduated with **Second Class Honors**. My capstone took me from a model’s output to a working application. My co-op took me in the other direction: from a dashboard back to the services producing its signals.
 
 [Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Selected work](#selected-work) · [Email](mailto:muath.m.alsulami@gmail.com)
 
@@ -34,7 +34,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
   <img src="assets/flagship/numoo-still.svg" alt="A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
 </picture>
 
-[Read my Numoo integration notes](https://muathmalsulami.github.io/?case=numoo) · [Inspect the published project record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L274-L296)
+[Read my Numoo integration notes](https://muathmalsulami.github.io/?case=numoo) · [Replay the request and response](evidence/mastery/numoo.gif)
 
 ### National Center for Meteorology · المركز الوطني للأرصاد
 
@@ -47,7 +47,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
   <img src="assets/flagship/ncm-still.svg" alt="In the co-op lab, Prometheus scrapes Node Exporter for host metrics. Grafana queries Prometheus for series and Loki for log entries. Each response returns to the requester." width="100%">
 </picture>
 
-[Explore the training setup](https://muathmalsulami.github.io/?case=ncm) · [View the dated training record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L299-L319)
+[Explore the training setup](https://muathmalsulami.github.io/?case=ncm) · [Replay the signal paths](evidence/mastery/ncm.gif)
 
 ### Bilingual portfolio · ملف الأعمال
 
@@ -81,6 +81,8 @@ I built a bilingual portfolio where a reader can search for the same project in 
 **Software engineering** · HTML, CSS and JavaScript for bilingual layouts. Git, pull requests and browser checks for reviewing changes.
 
 </details>
+
+[Replay the engineering studies](evidence/mastery/capabilities.gif)
 
 ## Education & credentials · التعليم والمؤهلات
 
