@@ -21,15 +21,15 @@ parser = Artwork()
 parser.feed(readme)
 expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing", "signature-replay"}
 found = {Path(picture[-1]["src"]).stem.removesuffix("-still") for picture in parser.pictures}
-assert len(parser.pictures) == len(expected) and found == expected
-assert readme.index("<summary>View repeating signature</summary>") < readme.index("## Selected work")
+assert len(parser.pictures) == len(expected) + 1 and found == expected
+assert readme.index("<summary>Watch the signature</summary>") < readme.index("## Selected work")
 for preview in re.findall(r"\]\((evidence/mastery/[^)]+\.gif)\)", readme):
     assert (root / preview).read_bytes().startswith(b"GIF"), preview
 for picture in parser.pictures:
     replay = picture[-1]["src"].endswith("/signature-replay-still.svg")
     assert len(picture) == (2 if replay else 4) and picture[-1]["alt"].strip()
     if replay:
-        assert re.search(r"<details>\s*<summary>View repeating signature</summary>\s*<picture>[^<]*<source[^>]*signature-replay.svg[^>]*>\s*<img[^>]*>\s*</picture>\s*</details>", readme)
+        assert re.search(r"<details>\s*<summary>Watch the signature</summary>\s*<picture>[^<]*<source[^>]*signature-replay.svg[^>]*>\s*<img[^>]*>\s*</picture>\s*</details>", readme)
 
     for item in picture:
         ref = item.get("src", item.get("srcset"))
@@ -44,7 +44,7 @@ for picture in parser.pictures:
             assert not re.search(r'<animate\b|<animateTransform\b|animation\s*:', svg), ref
         else:
             assert re.search(r"@keyframes|<animate", svg), ref
-        if not replay or still:
+        if not replay and "ncm-loop" not in ref or still:
             assert not re.search(r"animation[^{};]*\binfinite\b|repeatCount=[\"']indefinite", svg), ref
 print("Checked seven responsive compositions, optional signature replay, reduced-motion sources and attribution text.")
 

@@ -164,20 +164,20 @@ def capture(name,x,y,w,h):
 
 def portfolio(m):
     w,h=(260,348) if m else (900,302)
-    body=text(13 if m else 32,27 if m else 34,'Bilingual layouts' if m else 'One layout, two reading directions',20 if m else 22,PAPER,'serif')
+    body=text(13 if m else 32,27 if m else 34,'Finding Numoo' if m else 'Finding Numoo in the bilingual portfolio',20 if m else 22,PAPER,'serif')
     if m:
-        for y,lang,label,mode,delay in [(43,"ar","العربية","Right to left",.1),(196,"en","English","Left to right",.65)]:
+        for y,lang,label,mode,delay in [(43,"search","بحث","Search results",.1),(196,"en","English","Left to right",.65)]:
             body+=text(13,y+12,label,16,PEACH)+text(247,y+12,mode,14,MUTED,"sans","end")
             body+=reveal(capture(lang,12,y+20,236,122),delay,"rtl" if lang=="ar" else "ltr")
             left,right=(248,12) if lang=="ar" else (12,248)
             body+=draw(f"M{left} {y+143}H{right}",PEACH if lang=="ar" else LAVENDER,delay+.22,2)
     else:
-        body+=reveal(capture('ar',31,51,393,211),.20,'rtl')
+        body+=reveal(capture('search',31,51,393,211),.20,'rtl')
         body+=reveal(capture('en',476,51,393,211),.92,'ltr')
-        body+=text(33,283,'العربية',20,PEACH)+text(424,283,'←  RTL',15,MUTED,'mono','end')
+        body+=text(33,283,'بحث',20,PEACH)+text(424,283,'Search results',15,MUTED,'mono','end')
         body+=text(476,283,'English',21,PAPER,'serif')+text(866,283,'LTR  →',15,MUTED,'mono','end')
         body+=draw('M424 263H31',PEACH,.45)+draw('M476 263h393',LAVENDER,1.15)
-    return w,h,DARK,body,'The published bilingual portfolio','Captured views of Muath’s published portfolio hero in Arabic dark mode and English light mode.'
+    return w,h,DARK,body,'The published bilingual portfolio','A live search for نمو returns Numoo alongside the English portfolio view.'
 
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
@@ -187,3 +187,12 @@ if __name__=='__main__':
             for animated in (False,True):
                 filename=name+('-mobile' if mobile else '')+('' if animated else '-still')+'.svg'
                 (OUT/filename).write_text(plate(*args,animated),encoding='utf8')
+
+            if name == 'ncm':
+                # Opt-in only. Each packet follows its existing path and delay.
+                cycle = """<style>@media(prefers-reduced-motion:no-preference){
+                .packet{animation:exchange 8s linear var(--delay) infinite}
+                }@keyframes exchange{0%{opacity:0;stroke-dashoffset:.08}
+                1%{opacity:1}8%{opacity:1}10%,100%{opacity:0;stroke-dashoffset:-1}}</style>"""
+                filename = 'ncm-loop' + ('-mobile' if mobile else '') + '.svg'
+                (OUT/filename).write_text(plate(*args, True).replace('</svg>\n', cycle+'</svg>\n'), encoding='utf8')

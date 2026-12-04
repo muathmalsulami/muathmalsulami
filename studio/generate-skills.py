@@ -6,7 +6,7 @@ import re
 STUDIO = Path(__file__).resolve().parent
 OUT = STUDIO.parent / "assets/flagship"
 ATLAS = [
-    ("AI & data", "Numoo · academic capstone", "Serve a prediction through an application API.", [
+    ("AI integration", "Numoo · academic capstone", "Serve a prediction through an application API.", [
         ("python", "Python"), ("flask", "Flask")], "#ffc597"),
     ("Systems & observability", "NCM · practical co-op", "Query host metrics and inspect service logs.", [
         ("docker", "Docker"), ("prometheus", "Prometheus"), ("grafana", "Grafana"), ("loki", "Loki")], "#ccb0f6"),
@@ -63,23 +63,29 @@ def capabilities(mobile,still):
     width = 254 if mobile else 940
     rows = [0,2,1,3]
     unit = 122 if mobile else 153
-    height = unit * (4 if mobile else 2) + 16
+    height = unit * (4 if mobile else 2) + 16 + (30 if mobile else 0)
     body=[f'<rect width="{width}" height="{height}" rx="15" fill="#191224"/>']
     for pos,index in enumerate(rows):
         title,proof,detail,marks,accent=ATLAS[index]
-        x,y=(10,10+unit*pos) if mobile else (22+(pos%2)*465,15+(pos//2)*unit)
+        x,y=(10,10+unit*pos+(30 if pos == 3 else 0)) if mobile else (22+(pos%2)*465,15+(pos//2)*unit)
         group=[text(0,15,proof,13 if mobile else 15,accent),text(0,46,title,23 if mobile else 29,"#fcf6f4",serif=True)]
         group.append(f'<g transform="translate({171 if mobile else 345} 1) scale({.83 if mobile else 1})">{motif(index,accent)}</g>')
         if not mobile:
             group.append(text(0,72,detail,16,"#d9cddd"))
+        paired = mobile and index == 1
         step=57 if mobile else 80
         for j,(key,label) in enumerate(marks):
             cx=step*j+(19 if mobile else 24)
             yy=54 if mobile else 81
+            if paired:
+                cx = 15 + (j % 2) * 118
+                yy = 54 + (j // 2) * 37
+                group.append(text(cx+18, yy+18, label, 13, "#f1e6f5"))
             group.append(f'<rect x="{cx-13}" y="{yy}" width="27" height="27" rx="6" fill="#faf5ef"/>')
             group.append(logo(key,cx-10,yy+3,21))
-            group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{12 if mobile else 14}" fill="#f1e6f5">{escape(label)}</text>')
-        group.append(f'<path d="M0 {unit-5}h{234 if mobile else 418}" stroke="#53415c"/>')
+            if not paired:
+                group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{12 if mobile else 14}" fill="#f1e6f5">{escape(label)}</text>')
+        group.append(f'<path d="M0 {unit-5+(30 if paired else 0)}h{234 if mobile else 418}" stroke="#53415c"/>')
         body.append(f'<g transform="translate({x} {y})">{"".join(group)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
 
