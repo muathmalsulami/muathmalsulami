@@ -19,11 +19,15 @@ assert "3.54" not in readme and "Second Class Honors" in readme
 assert "My teammates trained the models" in readme
 parser = Artwork()
 parser.feed(readme)
-expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing"}
+expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing", "signature-replay"}
 found = {Path(picture[-1]["src"]).stem.removesuffix("-still") for picture in parser.pictures}
 assert len(parser.pictures) == len(expected) and found == expected
 for picture in parser.pictures:
-    assert len(picture) == 4 and picture[-1]["alt"].strip()
+    replay = picture[-1]["src"].endswith("/signature-replay-still.svg")
+    assert len(picture) == (2 if replay else 4) and picture[-1]["alt"].strip()
+    if replay:
+        assert re.search(r"<details>\s*<summary>View repeating signature</summary>\s*<picture>[^<]*<source[^>]*signature-replay.svg[^>]*>\s*<img[^>]*>\s*</picture>\s*</details>", readme)
+
     for item in picture:
         ref = item.get("src", item.get("srcset"))
         asset = root / ref
@@ -37,7 +41,8 @@ for picture in parser.pictures:
             assert not re.search(r'<animate\b|<animateTransform\b|animation\s*:', svg), ref
         else:
             assert re.search(r"@keyframes|<animate", svg), ref
-        assert not re.search(r"animation[^{};]*\binfinite\b|repeatCount=[\"']indefinite", svg), ref
-print("Checked seven responsive compositions, 28 SVGs, reduced-motion sources and attribution text.")
+        if not replay or still:
+            assert not re.search(r"animation[^{};]*\binfinite\b|repeatCount=[\"']indefinite", svg), ref
+print("Checked seven responsive compositions, optional signature replay, reduced-motion sources and attribution text.")
 
 

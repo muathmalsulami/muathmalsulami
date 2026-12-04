@@ -30,22 +30,13 @@ def emblem(x, y, scale):
     return positioned(x, y, scale, paths("ridge"), f'fill="{PAPER}"')
 
 
-def styles(still, reprise=False):
+def styles(still, opening=False):
     rest = f'.point{{fill:{PEACH}}}'
     if still:
         return rest
-    pen = (f"reprise 4.55s .12s {EASE} both" if reprise
-           else f"ink 1.65s .50s {EASE} both")
-    tail_delay = ".34s" if reprise else "1.05s"
-    repeat_keyframes = """
-@keyframes reprise{
-  0%,4%{stroke-dashoffset:100}
-  31%,51%{stroke-dashoffset:0}
-  68%,70%{stroke-dashoffset:100}
-  98%,100%{stroke-dashoffset:0}
-}
-""" if reprise else ""
-    return rest + repeat_keyframes + f"""
+    pen = f"ink 1.85s .18s {EASE} both" if opening else f"ink 1.65s .50s {EASE} both"
+    tail_delay = ".77s" if opening else "1.05s"
+    return rest + f"""
 @media(prefers-reduced-motion:no-preference){{
 .signature-stroke{{stroke-dasharray:100;animation:{pen}}}
 .signature-tail{{animation-delay:{tail_delay}}}
@@ -61,27 +52,28 @@ def styles(still, reprise=False):
 """
 
 
-def root(w,h,title,inside,still,reprise=False):
+def root(w,h,title,inside,still,opening=False):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<title>{title}</title><style>{styles(still,reprise)}</style>{inside}</svg>
+<title>{title}</title><style>{styles(still,opening)}</style>{inside}</svg>
 """
 
 
 def hero(mobile,still):
     if mobile:
-        w,h=440,294
-        sx,sy,ss=20,190,.71
-        ar=name(20,113,32,"arabic",PAPER)
-        en=name(19,155,41,"latin",PAPER)
-        px,py,pw=223,142,217
-        ex,ey,es=15,15,.39
-        label = ('<text x="74" y="32" fill="#f0dce8" font-family="Arial,sans-serif" font-size="18">'
-                 '<tspan>Software Engineering · AI Integration</tspan>'
-                 '<tspan x="74" dy="23">· Systems Observability</tspan></text>')
-        arch="M226 294v-80a106 106 0 0 1 212 0v80"
-        arc="M243 294v-81a89 89 0 0 1 178 0v81"
-        guide="M19 182h164"
-        mx,my,mw,mh=14,64,205,61
+        w,h=320,322
+        sx,sy,ss=13,246,.48
+        ar=name(15,154,33,"arabic",PAPER)
+        en=name(14,194,44,"latin",PAPER)
+        px,py,pw=152,209,168
+        ex,ey,es=12,21,.41
+        label = ('<text x="77" y="33" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
+                 '<tspan>Software Engineering</tspan>'
+                 '<tspan x="77" dy="24">· AI Integration</tspan>'
+                 '<tspan x="77" dy="24">· Systems Observability</tspan></text>')
+        arch="M154 322v-34a82 82 0 0 1 164 0v34"
+        arc="M164 322v-34a72 72 0 0 1 144 0v34"
+        guide="M15 222h124"
+        mx,my,mw,mh=9,104,197,64
     else:
         w,h=960,344
         sx,sy,ss=38,246,.79
@@ -113,7 +105,7 @@ def hero(mobile,still):
 <g class="portrait"><image x="{px}" y="{py}" width="{pw}" height="{ph:.2f}" xlink:href="data:image/webp;base64,{PIXEL}"/></g>
 {signature(sx,sy,ss)}
 """
-    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",inside,still,reprise=True)
+    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",inside,still,opening=True)
 
 
 def closing(mobile,still):
@@ -127,8 +119,29 @@ def closing(mobile,still):
     return root(w,h,"Muath’s closing signature",inside,still)
 
 
+def signature_replay(still):
+    # Only the user-opened disclosure includes this composition. The long hold
+    # retains the entire mark between gestures, and reduced motion is static.
+    motion = "" if still else f"""
+<style>
+@media(prefers-reduced-motion:no-preference){{
+  .signature-stroke{{stroke-dasharray:100;animation:pen 14s {EASE} infinite}}
+  .signature-tail{{animation-name:tail}}
+}}
+@keyframes pen{{0%,72%,100%{{stroke-dashoffset:0}}82%{{stroke-dashoffset:100}}96%{{stroke-dashoffset:0}}}}
+@keyframes tail{{0%,70%,100%{{stroke-dashoffset:0}}79%,86%{{stroke-dashoffset:100}}99%{{stroke-dashoffset:0}}}}
+</style>"""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="114" '
+            f'viewBox="0 0 320 114" role="img"><title>Muath’s handwritten signature</title>'
+            f'{motion}<rect width="320" height="114" rx="16" fill="#171129"/>'
+            f'{signature(14,8,.96)}</svg>\n')
+
+
 def build():
     TARGET.mkdir(exist_ok=True,parents=True)
+    for still in [False,True]:
+        filename = "signature-replay" + ("-still" if still else "") + ".svg"
+        (TARGET/filename).write_text(signature_replay(still),encoding="utf-8",newline="\n")
     for subject,render in [("hero",hero),("closing",closing)]:
         for mobile in [False,True]:
             for still in [False,True]:

@@ -1,15 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="344" viewBox="0 0 960 344" role="img">
 <title>Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability</title><style>.point{fill:#ffc597}
-@keyframes reprise{
-  0%,4%{stroke-dashoffset:100}
-  31%,51%{stroke-dashoffset:0}
-  68%,70%{stroke-dashoffset:100}
-  98%,100%{stroke-dashoffset:0}
-}
-
 @media(prefers-reduced-motion:no-preference){
-.signature-stroke{stroke-dasharray:100;animation:reprise 4.55s .12s cubic-bezier(.2,.75,.24,1) both}
-.signature-tail{animation-delay:.34s}
+.signature-stroke{stroke-dasharray:100;animation:ink 1.85s .18s cubic-bezier(.2,.75,.24,1) both}
+.signature-tail{animation-delay:.77s}
 .name-mask{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s cubic-bezier(.2,.75,.24,1) both}
 .frame{stroke-dasharray:100;animation:ink 1.35s cubic-bezier(.2,.75,.24,1) both}
 .portrait{animation:enter .78s .12s cubic-bezier(.2,.75,.24,1) both}
