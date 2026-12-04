@@ -13,7 +13,7 @@
       "card": "numoo",
       "labels": [
         {
-          "text": "A predictionâ€™s round trip",
+          "text": "A prediction’s round trip",
           "px": 19.54
         },
         {
@@ -29,7 +29,7 @@
           "px": 14.65
         },
         {
-          "text": "â†“ Request",
+          "text": "↓ Request",
           "px": 14.65
         },
         {
@@ -37,7 +37,7 @@
           "px": 14.65
         },
         {
-          "text": "My interface and API آ· schematic",
+          "text": "My interface and API · schematic",
           "px": 13.68
         }
       ]
@@ -286,7 +286,7 @@
           "px": 13.68
         },
         {
-          "text": "Interface â†’ Flask â†’ model",
+          "text": "Interface → Flask → model",
           "px": 14.65
         },
         {
@@ -298,7 +298,7 @@
           "px": 13.68
         },
         {
-          "text": "Prometheus â†’ Node Exporter",
+          "text": "Prometheus → Node Exporter",
           "px": 14.65
         },
         {
@@ -310,7 +310,7 @@
           "px": 13.68
         },
         {
-          "text": "Grafana â†’ Prometheus",
+          "text": "Grafana → Prometheus",
           "px": 14.65
         },
         {
@@ -322,7 +322,7 @@
           "px": 13.68
         },
         {
-          "text": "Grafana â†’ Loki",
+          "text": "Grafana → Loki",
           "px": 14.65
         }
       ]
@@ -459,7 +459,7 @@
         "card": "signature-replay",
         "state": {
           "running": 2,
-          "ink": "-98.5921px"
+          "ink": "-99.2074px"
         }
       }
     ],
@@ -524,7 +524,7 @@
         "card": "signature-replay",
         "state": {
           "running": 2,
-          "ink": "-47.2457px"
+          "ink": "-51.9793px"
         }
       }
     ],
