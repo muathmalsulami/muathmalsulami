@@ -1,0 +1,71 @@
+{
+  "url": "https://github.com/muathmalsulami/muathmalsulami/blob/df1963f0dd6d08302e52548ffb174b53dc1bd0b7/README.md",
+  "rows": [
+    {
+      "name": "Edge",
+      "mode": "reduce",
+      "src": "signature-replay-still.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    },
+    {
+      "name": "Edge",
+      "mode": "no-preference",
+      "src": "signature-replay.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    },
+    {
+      "name": "Firefox",
+      "mode": "reduce",
+      "src": "signature-replay-still.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    },
+    {
+      "name": "Firefox",
+      "mode": "no-preference",
+      "src": "signature-replay.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    },
+    {
+      "name": "WebKit",
+      "mode": "reduce",
+      "src": "signature-replay-still.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    },
+    {
+      "name": "WebKit",
+      "mode": "no-preference",
+      "src": "signature-replay.svg",
+      "closed": true,
+      "article": [
+        324,
+        324
+      ],
+      "images": 8
+    }
+  ]
+}
