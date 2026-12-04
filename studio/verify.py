@@ -22,7 +22,7 @@ parser.feed(readme)
 expected = {"hero", "numoo", "ncm", "portfolio", "capabilities", "journey", "closing", "signature-replay"}
 found = {Path(picture[-1]["src"]).stem.removesuffix("-still") for picture in parser.pictures}
 assert len(parser.pictures) == len(expected) + 1 and found == expected
-assert readme.index("<summary>Watch the signature</summary>") < readme.index("## Selected work")
+assert readme.index("<summary>Watch the signature</summary>") < readme.index("# Selected work")
 for preview in re.findall(r"\]\((evidence/mastery/[^)]+\.gif)\)", readme):
     assert (root / preview).read_bytes().startswith(b"GIF"), preview
 for picture in parser.pictures:
