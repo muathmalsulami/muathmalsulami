@@ -6,13 +6,13 @@ import re
 STUDIO = Path(__file__).resolve().parent
 OUT = STUDIO.parent / "assets/flagship"
 ATLAS = [
-    ("Model integration", "Numoo · academic capstone", "Serve a team model through a REST endpoint.", [
+    ("AI & data", "Numoo · academic capstone", "Serve a prediction through an application API.", [
         ("python", "Python"), ("flask", "Flask")], "#ffc597"),
-    ("Service observability", "NCM · practical co-op", "Query host metrics and inspect service logs.", [
+    ("Systems & observability", "NCM · practical co-op", "Query host metrics and inspect service logs.", [
         ("docker", "Docker"), ("prometheus", "Prometheus"), ("grafana", "Grafana"), ("loki", "Loki")], "#ccb0f6"),
-    ("Bilingual interfaces", "Portfolio · published site", "Handle RTL, LTR and keyboard focus.", [
+    ("Software engineering", "Portfolio · published site", "Build and test bilingual navigation.", [
         ("html", "HTML"), ("css", "CSS"), ("javascript", "JavaScript")], "#ffc597"),
-    ("Version control", "Portfolio · reviewed changes", "Trace a change from commit to deployment.", [
+    ("Development workflow", "Portfolio · reviewed changes", "Trace a change from commit to deployment.", [
         ("git", "Git"), ("github", "GitHub")], "#ccb0f6"),
 ]
 MILESTONES = [
@@ -32,10 +32,17 @@ def motion(still):
     return """<style>@media(prefers-reduced-motion:no-preference){
       .trace{stroke-dasharray:1;animation:trace 1.25s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
       .arrive{animation:arrive .64s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      .leaf{animation:leaf .72s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
+      .packet{animation:transfer 2.8s cubic-bezier(.45,0,.25,1) both}
+      .piece{animation:assemble 1.25s var(--t,0s) cubic-bezier(.2,.75,.24,1) both}
+      .signal{stroke-dasharray:12 100;animation:sweep 2.6s .42s ease-in-out both}
+      .imprint{transform-box:fill-box;transform-origin:center;animation:imprint .95s var(--t,0s) ease-out both}
+      
       }@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes leaf{from{opacity:.08;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}</style>"""
+      @keyframes transfer{0%,8%{transform:translateX(0)}44%,58%{transform:translateX(57px)}92%,100%{transform:translateX(0)}}
+      @keyframes assemble{from{transform:translateY(-7px);opacity:.2}to{transform:translateY(0);opacity:1}}
+      @keyframes sweep{0%{stroke-dashoffset:12;opacity:0}25%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+      @keyframes imprint{from{transform:scale(1.15);opacity:0}to{transform:scale(1);opacity:1}}</style>"""
 
 def line(d, color, time, width=1.6):
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" pathLength="1" class="trace" style="--t:{time}s"/>'
@@ -47,84 +54,63 @@ def logo(name,x,y,size):
     body=re.sub(r"<title>.*?</title>", "",body,flags=re.S)
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view}">{body}</svg>'
 
-def desktop_panel(index):
-    name,proof,detail,marks,accent=ATLAS[index]
-    w=452
-    h=174
-    time=.12+index*.42
-    face="#201831" if index%2 else "#282036"
-    # The folded corner marks a section of the folio; the color tab carries the entry motion.
-    pieces=[f'<path d="M0 9Q0 0 10 0H{w-24}L{w} 24V{h-9}Q{w} {h} {w-10} {h}H10Q0 {h} 0 {h-9}Z" fill="{face}" stroke="#57475f"/>',
-            f'<path d="M{w-24} 1v16q0 7 7 7h16" fill="none" stroke="#7d6580"/>',
-            line("M1 29V11Q1 1 11 1H80",accent,time,2.5),
-            text(18,27,proof,14,accent,weight=600),
-            text(17,60,name,28,"#fcf6f4",serif=True),
-            text(18,86,detail,15,"#ddd0e6")]
-    # Labels follow marks on one neutral strip; its width is proportional to the actual group.
-    spacing=80
-    stripw=len(marks)*spacing+10
-    pieces.append(f'<g class="leaf" style="--t:{time+.36:.2f}s"><rect x="18" y="101" width="{stripw}" height="59" rx="8" fill="#faf5ef"/>')
-    for j,(key,label) in enumerate(marks):
-        center=23+spacing*(j+.5)
-        pieces.append(logo(key,center-14,106,28))
-        pieces.append(f'<text x="{center}" y="151" text-anchor="middle" fill="#31263a" font-family="Arial,sans-serif" font-size="13">{escape(label)}</text>')
-    pieces.append("</g>")
-    return "".join(pieces)
+def motif(index, accent):
+    ink = "#dfcfe8"
+    if index == 0:
+        return f'<path d="M4 13H64" stroke="{accent}"/><g fill="{ink}"><circle cx="4" cy="13" r="3"/><path d="m62 7 7 6-7 6-7-6Z"/></g><rect class="packet" x="2" y="9" width="7" height="7" rx="2" fill="{accent}"/>'
+    if index == 1:
+        d = "M0 16h14l4-7 6 16 7-22 7 13h29"
+        return f'<path d="{d}" fill="none" stroke="#a894b3"/><path class="signal" d="{d}" fill="none" pathLength="100" stroke="#b4efda" stroke-width="3"/>'
+    if index == 2:
+        return "".join(f'<path class="piece" style="--t:{i*.28}s" d="m{x} {y} 14-6 14 6-14 6Z" fill="{color}"/>' for i,(x,y,color) in enumerate([(2,18,"#785c8c"),(14,12,"#b895dd"),(26,6,"#f0c5a8")]))
+    return (line("M3 18H64",ink,0) + line("M11 18C24 18 18 4 32 4H39C49 4 43 18 58 18",accent,.55,2)
+            + '<g fill="#e3c9ef"><circle cx="11" cy="18" r="3"/><circle cx="35" cy="4" r="3"/><circle class="imprint" style="--t:1.5s" cx="58" cy="18" r="4"/></g>')
 
-def mobile_panel(index):
-    name,proof,detail,marks,accent=ATLAS[index]
-    # At a 320px GitHub viewport the available artwork can be only 254px wide.
-    height = 73 + 30 * ((len(marks)+1)//2)
-    page = [f'<path d="M0 8Q0 0 8 0H221L237 16V{height-8}Q237 {height} 229 {height}H8Q0 {height} 0 {height-8}Z" fill="#241b32" stroke="#58485f"/>',
-            '<path d="M221 1v10q0 5 5 5h10" fill="none" stroke="#806883"/>',
-            line("M1 24V9Q1 1 9 1H65",accent,index*.4,2),
-            text(11,22,proof,12,accent,weight=600),text(10,48,name,22,"#fcf6f4",serif=True)]
-    # The mobile layout trades the desktop synopsis for readable marks and labels.
-    spacing=108
-    rows=(len(marks)+1)//2
-    page.append(f'<g class="leaf" style="--t:{index*.4+.36:.2f}s"><rect x="10" y="61" width="217" height="{rows*30+5}" rx="6" fill="#faf5ef"/>')
-    for i,(key,label) in enumerate(marks):
-        x,y=16+(i%2)*spacing,66+(i//2)*30
-        page.append(logo(key,x,y,25))
-        page.append(text(x+29,y+17,label,12.5,"#31263a"))
-    page.append("</g>")
-    return "".join(page),rows*30+79
-
-def capabilities(mobile, still):
-    if mobile:
-        body=[]
-        y=7
-        for i in range(4):
-            panel_svg,advance=mobile_panel(i)
-            body.append(f'<g transform="translate(8 {y})">{panel_svg}</g>')
-            y+=advance
-        body.insert(0,f'<rect width="254" height="{y+1}" rx="10" fill="#130e20"/>')
-        return document(254,y+1,"Engineering capabilities",body,still)
-    width,height=940,376
-    body=[f'<rect width="{width}" height="{height}" rx="16" fill="#130e20"/>']
-    for i in range(4):
-        x,y=12+(i%2)*464,10+(i//2)*182
-        body.append(f'<g transform="translate({x} {y})">{desktop_panel(i)}</g>')
+def capabilities(mobile,still):
+    width = 254 if mobile else 940
+    rows = [0,2,1,3]
+    unit = 122 if mobile else 153
+    height = unit * (4 if mobile else 2) + 16
+    body=[f'<rect width="{width}" height="{height}" rx="15" fill="#191224"/>']
+    for pos,index in enumerate(rows):
+        title,proof,detail,marks,accent=ATLAS[index]
+        x,y=(10,10+unit*pos) if mobile else (22+(pos%2)*465,15+(pos//2)*unit)
+        group=[text(0,15,proof,13 if mobile else 15,accent),text(0,46,title,23 if mobile else 29,"#fcf6f4",serif=True)]
+        group.append(f'<g transform="translate({171 if mobile else 345} 1) scale({.83 if mobile else 1})">{motif(index,accent)}</g>')
+        if not mobile:
+            group.append(text(0,72,detail,16,"#d9cddd"))
+        step=57 if mobile else 80
+        for j,(key,label) in enumerate(marks):
+            cx=step*j+(19 if mobile else 24)
+            yy=54 if mobile else 81
+            group.append(f'<rect x="{cx-13}" y="{yy}" width="27" height="27" rx="6" fill="#faf5ef"/>')
+            group.append(logo(key,cx-10,yy+3,21))
+            group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{12 if mobile else 14}" fill="#f1e6f5">{escape(label)}</text>')
+        group.append(f'<path d="M0 {unit-5}h{234 if mobile else 418}" stroke="#53415c"/>')
+        body.append(f'<g transform="translate({x} {y})">{"".join(group)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
 
 def journey(mobile,still):
-    w,h=(254,388) if mobile else (940,213)
-    ink="#2d1b33"; plum="#764a8b"; quiet="#5c4c64"
-    body=[f'<rect width="{w}" height="{h}" rx="15" fill="#f9f4ef"/>']
-    if mobile:
-        body.append(line("M20 28V317",plum,.05,2))
-    else:
-        body.append(line("M27 78C125 78 152 47 256 47S390 78 488 78 621 47 719 47 844 78 910 78",plum,.05,2))
-    for i,(date,title,desc1,desc2) in enumerate(MILESTONES):
-        x,y=(20,29+i*94) if mobile else ([27,256,488,719][i],[78,47,78,47][i])
-        tx,ty=(40,y-7) if mobile else (x+2,108)
-        body.append(f'<g class="arrive" style="--t:{.18+i*.40:.2f}s"><circle cx="{x}" cy="{y}" r="10" stroke="{plum}" fill="#f9f4ef"/><path d="M{x-4} {y}l4-4 4 4-4 4z" fill="{plum}"/>')
-        body.append(text(tx,ty,date,13,plum,weight=700,mono=True))
-        body.append(text(tx,ty+26,title,24,ink,serif=True))
-        body.append(text(tx,ty+48,desc1,14 if mobile else 15,quiet))
-        body.append(text(tx,ty+67,desc2,14 if mobile else 15,quiet))
+    width,height=(254,361) if mobile else (940,225)
+    paper,ink,plum="#f8efe3","#312338","#754767"
+    body=[f'<rect width="{width}" height="{height}" rx="14" fill="{paper}"/>']
+    entries=[
+        ("APR–JUL 2025","Systems in practice","IT co-op · NCM, Jeddah"),
+        ("JUN 2026","Artificial Intelligence","Umm Al-Qura · Second Class Honors"),
+        ("OCT 2026","Professional classification","Saudi Council of Engineers · Specialist"),
+        ("OCT–NOV 2026","Further training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
+    for i,(date,title,*lines) in enumerate(entries):
+        x,y=(15,16+i*85) if mobile else (22+(i%2)*466,14+(i//2)*102)
+        limit=224 if mobile else 424
+        body.append(f'<g transform="translate({x} {y})">')
+        body.extend([text(0,12,date,12 if mobile else 14,plum,weight=700,mono=True),
+                     text(0,39,title,20 if mobile else 25,ink,serif=True)])
+        for j,caption in enumerate(lines):
+            body.append(text(0,60+j*18,caption,12.5 if mobile else 15,ink))
+        seal=f'<g transform="translate({limit-9} 6)"><g class="imprint" style="--t:{i*.45}s"><path d="m-6 0 6-6 6 6-6 6Z" fill="none" stroke="{plum}"/><circle r="2" fill="{plum}"/></g></g>'
+        body.append(seal + line(f"M0 72H{limit}", "#bcb0a1",.2+i*.45,1) if len(lines)==1 else seal)
         body.append("</g>")
-    return document(w,h,"Professional journey",body,still)
+    return document(width,height,"Education and practice",body,still)
 
 def document(w,h,title,body,still):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{title}</title>{motion(still)}{"".join(body)}</svg>\n'
