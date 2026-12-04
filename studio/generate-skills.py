@@ -90,32 +90,29 @@ def capabilities(mobile,still):
     return document(width,height,"Engineering capabilities",body,still)
 
 def journey(mobile,still):
-    width,height=(254,361) if mobile else (940,225)
+    width,height=(254,379) if mobile else (940,222)
     paper,ink,plum="#f8efe3","#312338","#754767"
     body=[f'<rect width="{width}" height="{height}" rx="14" fill="{paper}"/>']
     entries=[
         ("APR–JUL 2025","Systems in practice","IT co-op · NCM, Jeddah"),
-        ("JUN 2026","Artificial Intelligence","Umm Al-Qura · Second Class Honors"),
-        ("OCT 2026","Professional classification","Saudi Council of Engineers · Specialist"),
+        ("JUN 2026","Artificial Intelligence","Umm Al-Qura","Second Class Honors"),
+        ("OCT 2026","Professional classification","Saudi Council of Engineers","AI specialist"),
         ("OCT–NOV 2026","Further training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
     if mobile:
-        body.append(line("M8 27V282", "#a48b83", .1, 1.5))
+        points=[(12,22),(12,106),(12,202),(12,299)]
+        route="M12 22C3 52 20 78 12 106S5 168 12 202S19 268 12 299"
     else:
-        body.append(line("M481 24V15H929V107H15V126", "#a48b83", .75, 1.2))
-        body.append(line("M15 24V7H481V24", "#a48b83", .1, 1.2))
-        body.append(line("M15 126V113H481V126", "#a48b83", 1.4, 1.2))
-    for i,(date,title,*lines) in enumerate(entries):
-        x,y=(15,16+i*85) if mobile else (22+(i%2)*466,14+(i//2)*102)
-        body.append(f'<circle cx="{x-7}" cy="{y+10}" r="3" fill="{plum}"/>')
-        limit=224 if mobile else 424
-        body.append(f'<g transform="translate({x} {y})">')
-        body.extend([text(0,12,date,12 if mobile else 14,plum,weight=700,mono=True),
-                     text(0,39,title,20 if mobile else 25,ink,serif=True)])
-        for j,caption in enumerate(lines):
-            body.append(text(0,60+j*18,caption,12.5 if mobile else 15,ink))
-        seal=f'<g transform="translate({limit-9} 6)"><g class="imprint" style="--t:{i*.45}s"><path d="m-6 0 6-6 6 6-6 6Z" fill="none" stroke="{plum}"/><circle r="2" fill="{plum}"/></g></g>'
-        body.append(seal + line(f"M0 72H{limit}", "#bcb0a1",.2+i*.45,1) if len(lines)==1 else seal)
-        body.append("</g>")
+        points=[(24,78),(249,108),(477,78),(716,94)]
+        route="M24 78C120 40 164 137 249 108S390 47 477 78S640 124 716 94Q805 53 914 79"
+    body.append(line(route,"#9d817b",.18,1.7))
+    for i,((x,y),(date,title,*captions)) in enumerate(zip(points,entries)):
+        body.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{paper}" stroke="{plum}" stroke-width="2"/>')
+        tx=x+11 if mobile else x
+        body.append(text(tx,y+4 if mobile else 43,date,13 if mobile else 15,plum,weight=700,mono=True))
+        title_y=y+29 if mobile else 153
+        body.append(text(tx,title_y,title,19 if mobile else 20,ink,serif=True))
+        for j,caption in enumerate(captions):
+            body.append(text(tx,title_y+21+j*18,caption,14 if mobile else 16,ink))
     return document(width,height,"Education and practice",body,still)
 
 def document(w,h,title,body,still):

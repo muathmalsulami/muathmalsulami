@@ -42,7 +42,7 @@ def styles(still, opening=False):
 .signature-tail{{animation-delay:{tail_delay}}}
 .name-mask{{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s {EASE} both}}
 .frame{{stroke-dasharray:100;animation:ink 1.35s {EASE} both}}
-.glint{{stroke-dasharray:9 91;animation:light-pass 2.4s .24s {EASE} both}}
+.glint{{stroke-dasharray:9 91;animation:light-pass 1.65s 2.38s {EASE} both}}
 .point{{animation:seal .45s 1.70s {EASE} both}}
 }}
 @keyframes ink{{from{{stroke-dashoffset:100}}to{{stroke-dashoffset:0}}}}
@@ -131,8 +131,8 @@ def signature_replay(still):
   .signature-stroke{{stroke-dasharray:100;animation:pen 16s {EASE} infinite}}
   .signature-tail{{animation-name:tail}}
 }}
-@keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}5%{{stroke-dashoffset:64;opacity:1}}11%{{stroke-dashoffset:19;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}90%{{stroke-dashoffset:-43;opacity:.88}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}
-@keyframes tail{{0%,10%,97%,100%{{stroke-dashoffset:100}}19%,86%{{stroke-dashoffset:0}}}}
+@keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}5%{{stroke-dashoffset:64;opacity:1}}11%{{stroke-dashoffset:19;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}87%{{stroke-dashoffset:-8;opacity:.96}}92%{{stroke-dashoffset:-66;opacity:.67}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}
+@keyframes tail{{0%,10%{{stroke-dashoffset:100;opacity:1}}97%,100%{{stroke-dashoffset:100;opacity:0}}19%,86%{{stroke-dashoffset:0;opacity:1}}93%{{stroke-dashoffset:-78;opacity:.60}}96%{{stroke-dashoffset:-100;opacity:0}}}}
 </style>"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="114" '
             f'viewBox="0 0 320 114" role="img"><title>Muath’s handwritten signature</title>'

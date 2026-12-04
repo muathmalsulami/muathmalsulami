@@ -5,7 +5,7 @@
 .signature-tail{animation-delay:1.05s}
 .name-mask{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s cubic-bezier(.2,.75,.24,1) both}
 .frame{stroke-dasharray:100;animation:ink 1.35s cubic-bezier(.2,.75,.24,1) both}
-.glint{stroke-dasharray:9 91;animation:light-pass 2.4s .24s cubic-bezier(.2,.75,.24,1) both}
+.glint{stroke-dasharray:9 91;animation:light-pass 1.65s 2.38s cubic-bezier(.2,.75,.24,1) both}
 .point{animation:seal .45s 1.70s cubic-bezier(.2,.75,.24,1) both}
 }
 @keyframes ink{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}

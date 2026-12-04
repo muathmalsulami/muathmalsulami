@@ -46,12 +46,13 @@ def plate(w,h,bg,body,title,desc,animated):
     css='' if not animated else """<style>@media(prefers-reduced-motion:no-preference){
     .lift{animation:rise .72s cubic-bezier(.2,.75,.24,1) var(--delay) both}
     .packet{animation:transit var(--duration) cubic-bezier(.3,.03,.6,.98) var(--delay) both}
+    .receipt{transform-box:fill-box;transform-origin:center;animation:receipt .48s ease-out var(--delay) both}
     .rtl,.ltr{transform-box:fill-box}
     .rtl{animation:readRTL 1.45s cubic-bezier(.2,.75,.24,1) var(--delay) both}
     .ltr{animation:readLTR 1.45s cubic-bezier(.2,.75,.24,1) var(--delay) both}
 
     .draw{stroke-dasharray:1;animation:ink .85s cubic-bezier(.35,.09,.24,1) var(--delay) both}
-    }@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    }@keyframes receipt{0%{opacity:0;transform:scale(.65)}28%{opacity:.8}100%{opacity:0;transform:scale(1.6)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes transit{0%{opacity:0;stroke-dashoffset:.08}12%{opacity:1}86%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
     @keyframes readRTL{from{clip-path:inset(0 0 0 97%)}to{clip-path:inset(0 0 0 0)}}
     @keyframes readLTR{from{clip-path:inset(0 97% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -73,7 +74,7 @@ def model(x,y,r):
 
 def mobile_numoo():
     w,h=260,258
-    body=text(14,27,"A prediction’s round trip",20,PAPER,"serif")
+    body=text(14,27,"A predictionâ€™s round trip",20,PAPER,"serif")
     x=48
     for y,label,col,delay in [(62,"Application interface",PEACH,.1),(122,"Flask REST API",PEACH,.6),(182,"Team model",LAVENDER,1.1)]:
         body+=reveal(rect(x,y-17,180,31,PANEL,7,"#736281")+text(138,y+4,label,15,col,"sans","middle"),delay)
@@ -83,11 +84,12 @@ def mobile_numoo():
     body+=reveal(arrow(46,122,MINT),2.15)
     body+=draw("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.25)
     body+=reveal(arrow(46,62,MINT),2.68)
-    body+=text(16,221,"↓ Request",15,PEACH)
+    body+=text(16,221,"â†“ Request",15,PEACH)
     body+=reveal(rect(101,204,145,25,"#294137",6)+text(174,221,"Prediction received",15,MINT,"sans","middle"),3.18)
-    body+=text(16,247,"My work · interface and API",14,MUTED)
+    body+=text(16,247,"My interface and API آ· schematic",14,MUTED)
     for d,color,t in [("M138 79v23",PEACH,.35),("M138 139v23",PEACH,1.0),("M48 181H32q-8 0 -8 -8v-43q0 -8 8 -8h16",MINT,1.80),("M48 118H25q-8 0 -8 -8V70q0 -8 8 -8h21",MINT,2.52)]:
         body+=packet(d,color,t)
+    body+=draw("M214 60l3 3 6-7",MINT,3.23,2)
     return w,h,DARK,body,"Numoo integration","The request moves from the interface through Flask to the team model. The prediction returns through Flask to the interface."
 
 def numoo(m):
@@ -116,7 +118,8 @@ def numoo(m):
     body+=reveal(text(w/2,h-19,'Prediction response',16,MINT,'sans','middle'),2.65)
     for d,color,t in [(f"M{a+iw} {y+8}H{b-gap}",PEACH,.38),(f"M{b+gap} {y+8}H{c-59}",PEACH,1.02),(f"M{c} {y+40}V{by-12}q0 12 -12 12H{b+36}",MINT,1.80),(f"M{b-31} {by}H{a+iw/2+12}q-12 0 -12 -12V{y+64}",MINT,2.54)]:
         body+=packet(d,color,t)
-    return w,h,DARK,body,'Numoo • Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
+    body+=draw(f"M{a+iw-29} {y+42}l4 4 8-9",MINT,3.35,2)
+    return w,h,DARK,body,'Numoo â€¢ Request and response','Conceptual flow. The interface asks Flask for a prediction. Flask calls the team model and returns the prediction to the interface.'
 
 def exchange(x,y,width,actor,target,request,response,tint,delay,icon,kind):
     # Arrowheads identify the caller and responder even when motion is disabled.
@@ -135,6 +138,8 @@ def exchange(x,y,width,actor,target,request,response,tint,delay,icon,kind):
         content+=reveal(arrow(end,baseline,colour,end<start),t+.28)
     content+=packet(f"M{left} 47H{right}",tint,delay+.15,.62)
     content+=packet(f"M{right} 78H{left}",ink,delay+.85,.78,shapes[kind])
+    # The caller receives the returning sample, series or log entry.
+    content+=f'<circle class="receipt" style="--delay:{delay+1.56}s" cx="{left}" cy="78" r="4" fill="none" stroke="{tint}" opacity="0"/>'
     return at(x,y,content)
 
 def ncm(m):
@@ -143,7 +148,7 @@ def ncm(m):
     body=rect(0,0,w,47 if m else 52,"#342a3a",12)
     body+=text(14 if m else 28,28 if m else 35,"Reading metrics and logs",20 if m else 26,"#fcf6f4","serif")
     if not m:
-        body+=text(874,35,"CO-OP LAB · CONCEPTUAL",14,"#e0ccdb","mono","end")
+        body+=text(874,35,"CO-OP LAB آ· CONCEPTUAL",14,"#e0ccdb","mono","end")
     lanes=[
         ("Prometheus","Node Exporter","Scrape request","Host metrics","#38695e",.10,"prometheus","sample"),
         ("Grafana","Prometheus","PromQL query","Metric series","#38695e",1.18,"grafana","series"),
@@ -163,29 +168,30 @@ def capture(name,x,y,w,h):
     return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/webp;base64,{raster}"/>'
 
 def portfolio(m):
-    w,h=(260,438) if m else (900,345)
-    body=text(14 if m else 28,28,"Two languages, one portfolio",19 if m else 25,PAPER,"serif")
-    for i,(lang,label) in enumerate([("ar","العربية"),("en","English")]):
-        x,y=(12,42+135*i) if m else (26+i*435,48)
-        width,height=(236,107) if m else (412,172)
-        body+=reveal(capture(lang,x,y,width,height),.25+i*.42,"rtl" if i==0 else "ltr")
-        body+=text(x,y+height+17,label,15,PEACH)
-    x,y=(12,317) if m else (472,245)
-    body+=text(14 if m else 28, y+14 if m else 277,"Search result · نمو",16,MINT)
-    if not m:
-        body+=text(28,303,"Arabic query, bilingual project record",17,MUTED)
-    body+=reveal(capture("search",x,y+22 if m else y,236 if m else 390,90),1.25,"rtl")
-    return w,h,DARK,body,"The bilingual portfolio","Published Arabic and English home views and the Numoo search result."
+    w,h=(260,356) if m else (900,257)
+    body=text(14 if m else 24,27 if m else 33,"One project, two languages",18 if m else 25,PAPER,"serif")
+    # A paired spread for the home views, then a readable detail of the actual result.
+    for i,(lang,label) in enumerate([("ar","RTL"),("en","LTR")]):
+        x,y=(12+44*i,40+95*i) if m else (23+267*i,56)
+        width,height=(175,94) if m else (254,146)
+        body+=reveal(capture(lang,x,y,width,height),.12+i*.38,"rtl" if i==0 else "ltr")
+        label_x=(196 if i==0 else 15) if m else x
+        body+=text(label_x,y+height-7 if m else y+height+18,label,14,PEACH,"mono")
+    x,y=(14,230) if m else (574,50)
+    body+=text(x,y+17,"Finding Numoo",17 if m else 21,MINT,"serif")
+    width,height=(210,100) if m else (297,140)
+    body+=reveal(capture("search",x,y+24,width,height),1.05,"rtl")
+    return w,h,DARK,body,"The bilingual portfolio","Published Arabic and English home views and a magnified detail of the actual Numoo search result."
 
 def exchanges(m):
     # Small score for replay. One rail per service pair instead of another full card.
     w,h=(260,316) if m else (900,166)
     body=""
     lanes=[
-        ("Numoo","Interface → Flask → model","Prediction",PEACH),
-        ("Scrape","Prometheus → Node Exporter","Host metrics",MINT),
-        ("PromQL","Grafana → Prometheus","Metric series",MINT),
-        ("Log query","Grafana → Loki","Log entries",LAVENDER),
+        ("Numoo","Interface â†’ Flask â†’ model","Prediction",PEACH),
+        ("Scrape","Prometheus â†’ Node Exporter","Host metrics",MINT),
+        ("PromQL","Grafana â†’ Prometheus","Metric series",MINT),
+        ("Log query","Grafana â†’ Loki","Log entries",LAVENDER),
     ]
     for i,(title,route,result,color) in enumerate(lanes):
         x,y=(13,8+i*76) if m else (24+(i%2)*445,7+(i//2)*78)

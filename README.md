@@ -9,7 +9,7 @@
 
 **Muath Alsulami · معاذ السلمي**
 
-I build software that connects people with data, from bilingual search to applications that serve model predictions. I studied **Artificial Intelligence at Umm Al-Qura University** and graduated with **Second Class Honors**.
+I build applications around machine learning models and use metrics and logs to understand how services behave. I studied **Artificial Intelligence at Umm Al-Qura University** and graduated with **Second Class Honors**.
 
 [Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Selected work](#selected-work) · [Email](mailto:muath.m.alsulami@gmail.com)
 
@@ -33,7 +33,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/numoo-mobile-still.svg">
   <source media="(max-width: 600px)" srcset="assets/flagship/numoo-mobile.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/numoo.svg">
-  <img src="assets/flagship/numoo-still.svg" alt="A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
+  <img src="assets/flagship/numoo-still.svg" alt="Conceptual architecture. A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
 </picture>
 
 [Read my Numoo integration notes](https://muathmalsulami.github.io/?case=numoo) · [Read my project record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L274-L296)
@@ -65,7 +65,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
 
 ### Bilingual portfolio · ملف الأعمال
 
-Readers can find a project by its Arabic or English name and share a direct link to its case study. I wrote the search to handle Arabic diacritics and used browser tests to check keyboard navigation and case links.
+Readers can find a project by its Arabic or English name and share a direct link to its case study. The search handles Arabic diacritics. Browser tests cover keyboard navigation and links to individual cases.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
