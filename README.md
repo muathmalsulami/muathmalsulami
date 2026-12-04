@@ -7,15 +7,25 @@
 
 # Muath Alsulami · معاذ السلمي
 
-I studied **Artificial Intelligence at Umm Al-Qura University**, graduating with **Second Class Honors**. I’m interested in applied AI, software engineering and the systems that run our applications.
+I graduated from **Umm Al-Qura University in Artificial Intelligence with Second Class Honors**. In my capstone I built the software that delivered our team’s predictions. During my co-op I followed metrics and logs to see what the software was doing.
 
 [Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Selected work](#selected-work) · [Email](mailto:muath.m.alsulami@gmail.com)
+
+<details>
+<summary>View repeating signature</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/signature-replay.svg">
+  <img src="assets/flagship/signature-replay-still.svg" width="320" alt="Muath’s handwritten signature.">
+</picture>
+
+</details>
 
 ## Selected work
 
 ### Numoo · نمو
 
-Our team wanted to make stock-direction forecasts available without asking users to run a model. **I built the application interfaces and the Flask REST API** that connected them to our forecasting models. My teammates trained the models. The diagram traces a request and the prediction returned to the application.
+Numoo turned our team’s stock-direction forecasts into a tool a user could operate without running a model. **I built the application interfaces and Flask REST API.** My teammates trained the models.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/numoo-mobile-still.svg">
@@ -28,7 +38,7 @@ Our team wanted to make stock-direction forecasts available without asking users
 
 ### National Center for Meteorology · المركز الوطني للأرصاد
 
-**IT cooperative training · Jeddah · April–July 2025.** I used Docker Compose to work with a monitoring and logging lab. I wrote PromQL queries to examine host metrics, read service logs in Grafana through Loki and documented my findings. The diagram distinguishes scrape and query requests from the data sent back.
+**IT cooperative training · Jeddah · April–July 2025.** In a Docker Compose lab, I queried host metrics with PromQL and investigated service logs through Grafana and Loki. I documented what each source could tell us about service behavior.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/ncm-mobile-still.svg">
@@ -41,7 +51,7 @@ Our team wanted to make stock-direction forecasts available without asking users
 
 ### Bilingual portfolio · ملف الأعمال
 
-I built a command palette that searches Arabic and English labels and aliases, including Arabic queries typed without diacritics. Each project has a shareable URL. A shared link opens its case directly. If copying the link fails, the interface selects the URL so the reader can copy it manually.
+I built a bilingual portfolio where a reader can search for the same project in Arabic or English and share a link straight to its case study. The search matches both languages and normalizes Arabic diacritics. Browser checks exercise navigation, keyboard handling and case links across layouts.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
@@ -50,7 +60,7 @@ I built a command palette that searches Arabic and English labels and aliases, i
   <img src="assets/flagship/portfolio-still.svg" alt="Two views of the published portfolio: Arabic reads right to left, English left to right." width="100%">
 </picture>
 
-[Visit the portfolio](https://muathmalsulami.github.io/#home) · [Read the search implementation](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/atelier.js#L419-L437) · [Inspect the browser checks](https://github.com/muathmalsulami/muathmalsulami.github.io/tree/main/qa) · [View the Pages workflow](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/main/.github/workflows/pages.yml)
+[Visit the portfolio](https://muathmalsulami.github.io/#home) · [Read the search implementation](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/atelier.js#L419-L437) · [Inspect the browser checks](https://github.com/muathmalsulami/muathmalsulami.github.io/tree/main/qa)
 
 ## Engineering practice · المهارات الهندسية
 
@@ -88,7 +98,7 @@ I built a command palette that searches Arabic and English labels and aliases, i
 
 ## Contact · تواصل
 
-I’m based in Makkah and open to graduate roles in software engineering and applied AI. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
+I’m based in Makkah. If your team is putting a model into an application or figuring out how a service behaves, I’d like to hear what you’re building. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/closing-mobile-still.svg">
@@ -96,15 +106,3 @@ I’m based in Makkah and open to graduate roles in software engineering and app
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/closing.svg">
   <img src="assets/flagship/closing-still.svg" alt="Muath’s personal sign-off." width="100%">
 </picture>
-
-<details>
-<summary>View repeating signature</summary>
-
-<picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/signature-replay.svg">
-  <img src="assets/flagship/signature-replay-still.svg" width="320" alt="Muath’s handwritten signature.">
-</picture>
-
-</details>
-
-

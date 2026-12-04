@@ -42,12 +42,12 @@ def styles(still, opening=False):
 .signature-tail{{animation-delay:{tail_delay}}}
 .name-mask{{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s {EASE} both}}
 .frame{{stroke-dasharray:100;animation:ink 1.35s {EASE} both}}
-.portrait{{animation:enter .78s .12s {EASE} both}}
+.glint{{stroke-dasharray:9 91;animation:light-pass 2.4s .24s {EASE} both}}
 .point{{animation:seal .45s 1.70s {EASE} both}}
 }}
 @keyframes ink{{from{{stroke-dashoffset:100}}to{{stroke-dashoffset:0}}}}
 @keyframes name-in{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes enter{{from{{opacity:.38;transform:translateY(6px)}}to{{opacity:1;transform:translateY(0)}}}}
+@keyframes light-pass{{0%{{opacity:0;stroke-dashoffset:8}}35%{{opacity:.76}}100%{{opacity:0;stroke-dashoffset:-85}}}}
 @keyframes seal{{from{{opacity:0}}to{{opacity:1}}}}
 """
 
@@ -60,20 +60,20 @@ def root(w,h,title,inside,still,opening=False):
 
 def hero(mobile,still):
     if mobile:
-        w,h=320,322
-        sx,sy,ss=13,246,.48
-        ar=name(15,154,33,"arabic",PAPER)
-        en=name(14,194,44,"latin",PAPER)
-        px,py,pw=152,209,168
-        ex,ey,es=12,21,.41
-        label = ('<text x="77" y="33" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
+        w,h=320,285
+        sx,sy,ss=13,211,.47
+        ar=name(15,133,33,"arabic",PAPER)
+        en=name(14,172,44,"latin",PAPER)
+        px,py,pw=145,168,175
+        ex,ey,es=12,12,.41
+        label = ('<text x="74" y="25" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
                  '<tspan>Software Engineering</tspan>'
-                 '<tspan x="77" dy="24">· AI Integration</tspan>'
-                 '<tspan x="77" dy="24">· Systems Observability</tspan></text>')
-        arch="M154 322v-34a82 82 0 0 1 164 0v34"
-        arc="M164 322v-34a72 72 0 0 1 144 0v34"
-        guide="M15 222h124"
-        mx,my,mw,mh=9,104,197,64
+                 '<tspan x="74" dy="23">AI Integration</tspan>'
+                 '<tspan x="74" dy="23">Systems Observability</tspan></text>')
+        arch="M154 285v-34a82 82 0 0 1 164 0v34"
+        arc="M164 285v-34a72 72 0 0 1 144 0v34"
+        guide="M15 193h108"
+        mx,my,mw,mh=9,85,197,59
     else:
         w,h=960,344
         sx,sy,ss=38,246,.79
@@ -99,6 +99,7 @@ def hero(mobile,still):
 <path d="{arch}" fill="url(#grain)" opacity=".9"/>
 <g fill="none"><path d="{arch}" class="frame" pathLength="100" stroke="url(#edge)" stroke-width="1.3"/>
 <path d="{arc}" stroke="#b895f1" opacity=".22"/><path d="{guide}" stroke="#a9899a" opacity=".44"/></g>
+<path class="glint" d="{arch}" pathLength="100" fill="none" opacity="0" stroke="#ffe3c3" stroke-linecap="round" stroke-width="2"/>
 {emblem(ex,ey,es)}
 {label}
 <g clip-path="url(#reveal)">{ar}</g>{en}
@@ -125,11 +126,11 @@ def signature_replay(still):
     motion = "" if still else f"""
 <style>
 @media(prefers-reduced-motion:no-preference){{
-  .signature-stroke{{stroke-dasharray:100;animation:pen 14s {EASE} infinite}}
+  .signature-stroke{{stroke-dasharray:100;animation:pen 16s {EASE} infinite}}
   .signature-tail{{animation-name:tail}}
 }}
-@keyframes pen{{0%,72%,100%{{stroke-dashoffset:0}}82%{{stroke-dashoffset:100}}96%{{stroke-dashoffset:0}}}}
-@keyframes tail{{0%,70%,100%{{stroke-dashoffset:0}}79%,86%{{stroke-dashoffset:100}}99%{{stroke-dashoffset:0}}}}
+@keyframes pen{{0%,67%,100%{{stroke-dashoffset:0}}77%,79%{{stroke-dashoffset:-100}}80%{{stroke-dashoffset:100;opacity:0}}81%{{stroke-dashoffset:100;opacity:1}}96%{{stroke-dashoffset:0}}}}
+@keyframes tail{{0%,69%,100%{{stroke-dashoffset:0}}79%,86%{{stroke-dashoffset:100}}99%{{stroke-dashoffset:0}}}}
 </style>"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="114" '
             f'viewBox="0 0 320 114" role="img"><title>Muath’s handwritten signature</title>'
