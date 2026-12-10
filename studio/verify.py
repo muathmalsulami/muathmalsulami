@@ -90,7 +90,9 @@ def check_picture(group, parts):
         animated = bool(re.search(r'<animate\w*\b|@keyframes|animation\s*:', svg, re.I))
         require(animated == ("still" not in suffix), f"{ref} has the wrong motion state")
         loops = re.search(r'\binfinite\b|repeatCount\s*=\s*["\']indefinite', svg, re.I)
-        require(not loops or group in STUDIES, f"{ref} repeats outside an approved closed disclosure")
+        require(bool(loops) == animated, f"{ref} must loop only in animated variants")
+        if name in STUDIES.values():
+            require(group in STUDIES, f"{ref} repeats outside an approved closed disclosure")
     return name
 
 

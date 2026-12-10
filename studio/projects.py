@@ -219,10 +219,15 @@ if __name__=='__main__':
             for animated in (False,True):
                 filename=name+('-mobile' if mobile else '')+('' if animated else '-still')+'.svg'
                 svg=plate(*args,animated)
-                if name == "exchanges" and animated:
+                if name in {"exchanges", "numoo", "ncm"} and animated:
                     cycle="""<style>@media(prefers-reduced-motion:no-preference){
                     .packet{animation:exchange 8s ease-in-out var(--delay) infinite}
                     }@keyframes exchange{0%{opacity:0;stroke-dashoffset:.08}
                     2%,8%{opacity:1}11%,100%{opacity:0;stroke-dashoffset:-1}}</style>"""
+                    svg=svg.removesuffix("</svg>\n")+cycle+"</svg>\n"
+                if name == "portfolio" and animated:
+                    cycle="""<style>@media(prefers-reduced-motion:no-preference){
+                    .rtl,.ltr{animation:focus-image 9s ease-in-out var(--delay) infinite}
+                    }@keyframes focus-image{0%,100%{opacity:.78}25%,78%{opacity:1}}</style>"""
                     svg=svg.removesuffix("</svg>\n")+cycle+"</svg>\n"
                 (OUT/filename).write_text(svg,encoding="utf8",newline="\n")

@@ -13,6 +13,14 @@
 @keyframes light-pass{0%{opacity:0;stroke-dashoffset:8}35%{opacity:.76}100%{opacity:0;stroke-dashoffset:-85}}
 @keyframes seal{from{opacity:0}to{opacity:1}}
 </style>
+<style>
+@media(prefers-reduced-motion:no-preference){
+  .signature-stroke{stroke-dasharray:100;animation:pen 16s cubic-bezier(.2,.75,.24,1) infinite}
+  .signature-tail{animation-name:tail}
+}
+@keyframes pen{0%{stroke-dashoffset:100;opacity:1}5%{stroke-dashoffset:64;opacity:1}11%{stroke-dashoffset:19;opacity:1}15%,84%{stroke-dashoffset:0;opacity:1}87%{stroke-dashoffset:-8;opacity:.96}92%{stroke-dashoffset:-66;opacity:.67}96%{stroke-dashoffset:-100;opacity:0}97%,100%{stroke-dashoffset:100;opacity:0}}
+@keyframes tail{0%,10%{stroke-dashoffset:100;opacity:1}97%,100%{stroke-dashoffset:100;opacity:0}19%,86%{stroke-dashoffset:0;opacity:1}93%{stroke-dashoffset:-78;opacity:.60}96%{stroke-dashoffset:-100;opacity:0}}
+</style>
 <defs>
 <radialGradient id="stage" cx=".82" cy=".69" r=".85"><stop stop-color="#473047"/><stop offset=".53" stop-color="#241830"/><stop offset="1" stop-color="#100c1d"/></radialGradient>
 <linearGradient id="edge"><stop stop-color="#ffc597"/><stop offset=".65" stop-color="#b895f1"/><stop offset="1" stop-color="#6f567d"/></linearGradient>

@@ -23,14 +23,16 @@ def motion(still):
     if still:
         return ""
     return """<style>@media(prefers-reduced-motion:no-preference){
+      .station{animation:station 8s ease-in-out var(--t) infinite}
       .trace{stroke-dasharray:1;animation:trace 1.25s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
       .arrive{animation:arrive .64s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      .packet{animation:transfer 3.6s cubic-bezier(.45,0,.25,1) both}
+      .packet{animation:transfer 6s cubic-bezier(.45,0,.25,1) infinite}
       .piece{animation:assemble 1.25s var(--t,0s) cubic-bezier(.2,.75,.24,1) both}
-      .signal{stroke-dasharray:12 100;animation:sweep 2.6s .42s ease-in-out both}
+      .signal{stroke-dasharray:12 100;animation:sweep 6s .42s ease-in-out infinite}
       .imprint{transform-box:fill-box;transform-origin:center;animation:imprint .95s var(--t,0s) ease-out both}
       
-      }@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+      }@keyframes station{0%,35%,100%{stroke-width:2}15%{stroke-width:4}}
+      @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
       @keyframes transfer{0%,8%{transform:translateX(0)}40%,65%{transform:translateX(57px)}92%,100%{transform:translateX(0)}}
       @keyframes assemble{from{transform:translateY(-7px);opacity:.2}to{transform:translateY(0);opacity:1}}
@@ -106,7 +108,8 @@ def journey(mobile,still):
         route="M24 78C120 40 164 137 249 108S390 47 477 78S640 124 716 94Q805 53 914 79"
     body.append(line(route,"#9d817b",.18,1.7))
     for i,((x,y),(date,title,*captions)) in enumerate(zip(points,entries)):
-        body.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{paper}" stroke="{plum}" stroke-width="2"/>')
+        station="" if still else f' class="station" style="--t:{i*1.5}s"'
+        body.append(f'<circle{station} cx="{x}" cy="{y}" r="5" fill="{paper}" stroke="{plum}" stroke-width="2"/>')
         tx=x+11 if mobile else x
         body.append(text(tx,y+4 if mobile else 43,date,13 if mobile else 15,plum,weight=700,mono=True))
         title_y=y+29 if mobile else 153
