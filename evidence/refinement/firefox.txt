@@ -1,0 +1,13 @@
+{
+  width: 670,
+  scroll: 670,
+  images: [
+    'hero.svg',
+    'numoo.svg',
+    'ncm.svg',
+    'portfolio.svg',
+    'capabilities.svg',
+    'journey.svg',
+    'closing.svg'
+  ]
+}

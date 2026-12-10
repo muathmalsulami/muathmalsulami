@@ -6,22 +6,15 @@ import re
 STUDIO = Path(__file__).resolve().parent
 OUT = STUDIO.parent / "assets/flagship"
 ATLAS = [
-    ("Model integration", "Numoo · team capstone", "From a Flask endpoint to a prediction.", [
+    ("AI integration", "Numoo · academic capstone", "Serve a prediction through an application API.", [
         ("python", "Python"), ("flask", "Flask")], "#ffc597"),
-    ("Service observability", "NCM · co-op lab", "Host metrics and logs in one view.", [
+    ("Systems & observability", "NCM · practical co-op", "Query host metrics and inspect service logs.", [
         ("docker", "Docker"), ("prometheus", "Prometheus"), ("grafana", "Grafana"), ("loki", "Loki")], "#ccb0f6"),
-    ("Bilingual interfaces", "Portfolio · published site", "Layouts for two reading directions.", [
+    ("Software engineering", "Portfolio · published site", "Build and test bilingual navigation.", [
         ("html", "HTML"), ("css", "CSS"), ("javascript", "JavaScript")], "#ffc597"),
-    ("Version control", "Portfolio · reviewed changes", "Branch, review and ship a change.", [
+    ("Development workflow", "Portfolio · reviewed changes", "Trace a change from commit to deployment.", [
         ("git", "Git"), ("github", "GitHub")], "#ccb0f6"),
 ]
-MILESTONES = [
-    ("2025", "IT co-op", "National Center", "for Meteorology"),
-    ("JUN 2026", "Graduation", "Umm Al-Qura University", "Second Class Honors"),
-    ("OCT 2026", "Classification", "Saudi Council of Engineers", "AI specialist"),
-    ("OCT–NOV 2026", "Training", "SAMAI · AI fundamentals", "Pathy · Git and GitHub"),
-]
-
 def text(x, y, label, size, color, *, serif=False, weight=400, mono=False):
     family = "Georgia,serif" if serif else ("ui-monospace,Consolas,monospace" if mono else "Arial,sans-serif")
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}">{escape(label)}</text>'
@@ -30,84 +23,101 @@ def motion(still):
     if still:
         return ""
     return """<style>@media(prefers-reduced-motion:no-preference){
+      .station{animation:station 5s ease-in-out var(--t) infinite}
       .trace{stroke-dasharray:1;animation:trace 1.25s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
       .arrive{animation:arrive .64s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      .leaf{animation:leaf .72s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      }@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+      .packet{animation:transfer 5s cubic-bezier(.45,0,.25,1) infinite}
+      .piece{animation:assemble 1.25s var(--t,0s) cubic-bezier(.2,.75,.24,1) both}
+      .signal{stroke-dasharray:12 100;animation:sweep 5s .42s ease-in-out infinite}
+      .imprint{transform-box:fill-box;transform-origin:center;animation:imprint .95s var(--t,0s) ease-out both}
+      
+      }@keyframes station{0%,35%,100%{stroke-width:2}15%{stroke-width:4}}
+      @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes leaf{from{opacity:.08;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}</style>"""
+      @keyframes transfer{0%,8%{transform:translateX(0)}40%,65%{transform:translateX(57px)}92%,100%{transform:translateX(0)}}
+      @keyframes assemble{from{transform:translateY(-7px);opacity:.2}to{transform:translateY(0);opacity:1}}
+      @keyframes sweep{0%{stroke-dashoffset:12;opacity:0}25%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+      @keyframes imprint{from{transform:scale(1.15);opacity:0}to{transform:scale(1);opacity:1}}</style>"""
 
 def line(d, color, time, width=1.6):
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" pathLength="1" class="trace" style="--t:{time}s"/>'
 
 def logo(name,x,y,size):
-    source=(STUDIO/"skill-marks"/f"{name}.svg").read_text()
+    source=(STUDIO/"skill-marks"/f"{name}.svg").read_text(encoding="utf8")
     view=re.search(r'viewBox="([^"]+)"',source)[1]
     body=source[source.index(">",source.index("<svg"))+1:source.rindex("</svg>")]
     body=re.sub(r"<title>.*?</title>", "",body,flags=re.S)
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view}">{body}</svg>'
 
-def panel(index, mobile):
-    name,proof,detail,marks,accent=ATLAS[index]
-    if mobile:
-        t = .12 + index * .42
-        parts = [line("M0 1H344", accent, t, 1),
-                 text(4, 23, proof, 14, accent, weight=600),
-                 text(3, 52, name, 24, "#fcf6f4", serif=True),
-                 text(4, 78, " · ".join(label for _, label in marks), 16, "#ded1e8")]
-        start = 338 - 28 * len(marks)
-        parts.append(f'<g class="leaf" style="--t:{t+.25}s"><rect x="{start}" y="32" width="{28*len(marks)}" height="29" rx="5" fill="#faf5ef"/>')
-        for j, (key, _) in enumerate(marks):
-            parts.append(logo(key, start+4+28*j, 36, 20))
-        return "".join(parts) + "</g>"
-    w=452
-    h=176 if mobile else 174
-    time=.12+index*.42
-    face="#201831" if index%2 else "#282036"
-    # The folded corner marks a section of the folio; the color tab carries the entry motion.
-    pieces=[f'<path d="M0 9Q0 0 10 0H{w-24}L{w} 24V{h-9}Q{w} {h} {w-10} {h}H10Q0 {h} 0 {h-9}Z" fill="{face}" stroke="#57475f"/>',
-            f'<path d="M{w-24} 1v16q0 7 7 7h16" fill="none" stroke="#7d6580"/>',
-            line("M1 29V11Q1 1 11 1H80",accent,time,2.5),
-            text(18,27,proof,14,accent,weight=600),
-            text(17,60,name,28,"#fcf6f4",serif=True),
-            text(18,86,detail,15,"#ddd0e6")]
-    # Labels follow marks on one neutral strip; its width is proportional to the actual group.
-    spacing=71 if mobile else 80
-    stripw=len(marks)*spacing+10
-    pieces.append(f'<g class="leaf" style="--t:{time+.36:.2f}s"><rect x="18" y="101" width="{stripw}" height="59" rx="8" fill="#faf5ef"/>')
-    for j,(key,label) in enumerate(marks):
-        center=23+spacing*(j+.5)
-        pieces.append(logo(key,center-14,106,28))
-        pieces.append(f'<text x="{center}" y="151" text-anchor="middle" fill="#31263a" font-family="Arial,sans-serif" font-size="13">{escape(label)}</text>')
-    pieces.append("</g>")
-    return "".join(pieces)
+def motif(index, accent):
+    ink = "#dfcfe8"
+    if index == 0:
+        return f'<path d="M4 13H64" stroke="{accent}"/><g fill="{ink}"><circle cx="4" cy="13" r="3"/><path d="m62 7 7 6-7 6-7-6Z"/></g><rect class="packet" x="2" y="9" width="7" height="7" rx="2" fill="{accent}"/>'
+    if index == 1:
+        d = "M0 16h14l4-7 6 16 7-22 7 13h29"
+        return f'<path d="{d}" fill="none" stroke="#a894b3"/><path class="signal" d="{d}" fill="none" pathLength="100" stroke="#b4efda" stroke-width="3"/>'
+    if index == 2:
+        return "".join(f'<path class="piece" style="--t:{i*.28}s" d="m{x} {y} 14-6 14 6-14 6Z" fill="{color}"/>' for i,(x,y,color) in enumerate([(2,18,"#785c8c"),(14,12,"#b895dd"),(26,6,"#f0c5a8")]))
+    return (line("M3 18H64",ink,0) + line("M11 18C24 18 18 4 32 4H39C49 4 43 18 58 18",accent,.55,2)
+            + '<g fill="#e3c9ef"><circle cx="11" cy="18" r="3"/><circle cx="35" cy="4" r="3"/><circle class="imprint" style="--t:1.5s" cx="58" cy="18" r="4"/></g>')
 
-def capabilities(mobile, still):
-    width,height=(368,390) if mobile else (940,376)
-    body=[f'<rect width="{width}" height="{height}" rx="16" fill="#130e20"/>']
-    for i in range(4):
-        x,y=(12,9+i*95) if mobile else (12+(i%2)*464,10+(i//2)*182)
-        body.append(f'<g transform="translate({x} {y})">{panel(i,mobile)}</g>')
+def capabilities(mobile,still):
+    width = 254 if mobile else 940
+    rows = [0,2,1,3]
+    unit = 122 if mobile else 153
+    height = unit * (4 if mobile else 2) + 16 + (30 if mobile else 0)
+    body=[f'<rect width="{width}" height="{height}" rx="15" fill="#191224"/>']
+    for pos,index in enumerate(rows):
+        title,proof,detail,marks,accent=ATLAS[index]
+        x,y=(10,10+unit*pos+(30 if pos == 3 else 0)) if mobile else (22+(pos%2)*465,15+(pos//2)*unit)
+        group=[text(0,15,proof,13 if mobile else 15,accent),text(0,46,title,21 if mobile else 29,"#fcf6f4",serif=True)]
+        group.append(f'<g transform="translate({171 if mobile else 345} 1) scale({.83 if mobile else 1})">{motif(index,accent)}</g>')
+        if not mobile:
+            group.append(text(0,72,detail,16,"#d9cddd"))
+        paired = mobile and index == 1
+        step=73 if mobile else 80
+        for j,(key,label) in enumerate(marks):
+            cx=step*j+24
+            yy=54 if mobile else 81
+            if paired:
+                cx = 15 + (j % 2) * 118
+                yy = 54 + (j // 2) * 37
+                group.append(text(cx+18, yy+18, label, 14, "#f1e6f5"))
+            group.append(f'<rect x="{cx-13}" y="{yy}" width="27" height="27" rx="6" fill="#faf5ef"/>')
+            group.append(logo(key,cx-10,yy+3,21))
+            if not paired:
+                group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{14}" fill="#f1e6f5">{escape(label)}</text>')
+        if pos < (3 if mobile else 2):
+            group.append(f'<path d="M0 {unit-5+(30 if paired else 0)}h{234 if mobile else 418}" stroke="#53415c"/>')
+        body.append(f'<g transform="translate({x} {y})">{"".join(group)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
 
 def journey(mobile,still):
-    w,h=(368,397) if mobile else (940,213)
-    ink="#2d1b33"; plum="#764a8b"; quiet="#5c4c64"
-    body=[f'<rect width="{w}" height="{h}" rx="15" fill="#f9f4ef"/>']
+    width,height=(254,379) if mobile else (940,222)
+    paper,ink,plum="#f8efe3","#312338","#754767"
+    body=[f'<rect width="{width}" height="{height}" rx="14" fill="{paper}"/>']
+    entries=[
+        ("APR–JUL 2025","Systems in practice","IT co-op · NCM, Jeddah"),
+        ("JUN 2026","Artificial Intelligence","Umm Al-Qura","Second Class Honors"),
+        ("OCT 2026","Professional classification","Saudi Council of Engineers","AI specialist"),
+        ("OCT–NOV 2026","Further training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
     if mobile:
-        body.append(line("M32 32V360",plum,.05,2))
+        points=[(12,22),(12,106),(12,202),(12,299)]
+        route="M12 22C3 52 20 78 12 106S5 168 12 202S19 268 12 299"
     else:
-        body.append(line("M27 78C125 78 152 47 256 47S390 78 488 78 621 47 719 47 844 78 910 78",plum,.05,2))
-    for i,(date,title,desc1,desc2) in enumerate(MILESTONES):
-        x,y=(32,34+i*95) if mobile else ([27,256,488,719][i],[78,47,78,47][i])
-        tx,ty=(57,y-7) if mobile else (x+2,108)
-        body.append(f'<g class="arrive" style="--t:{.18+i*.40:.2f}s"><circle cx="{x}" cy="{y}" r="10" stroke="{plum}" fill="#f9f4ef"/><path d="M{x-4} {y}l4-4 4 4-4 4z" fill="{plum}"/>')
-        body.append(text(tx,ty,date,13,plum,weight=700,mono=True))
-        body.append(text(tx,ty+26,title,24,ink,serif=True))
-        body.append(text(tx,ty+48,desc1,15,quiet))
-        body.append(text(tx,ty+67,desc2,15,quiet))
-        body.append("</g>")
-    return document(w,h,"Professional journey",body,still)
+        points=[(24,78),(249,108),(477,78),(716,94)]
+        route="M24 78C120 40 164 137 249 108S390 47 477 78S640 124 716 94Q805 53 914 79"
+    body.append(line(route,"#9d817b",.18,1.7))
+    for i,((x,y),(date,title,*captions)) in enumerate(zip(points,entries)):
+        station="" if still else f' class="station" style="--t:{i*1.5}s"'
+        body.append(f'<circle{station} cx="{x}" cy="{y}" r="5" fill="{paper}" stroke="{plum}" stroke-width="2"/>')
+        tx=x+11 if mobile else x
+        body.append(text(tx,y+4 if mobile else 43,date,13 if mobile else 15,plum,weight=700,mono=True))
+        title_y=y+29 if mobile else 153
+        body.append(text(tx,title_y,title,19 if mobile else 20,ink,serif=True))
+        for j,caption in enumerate(captions):
+            body.append(text(tx,title_y+21+j*18,caption,14 if mobile else 16,ink))
+    return document(width,height,"Education and practice",body,still)
 
 def document(w,h,title,body,still):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{title}</title>{motion(still)}{"".join(body)}</svg>\n'
@@ -119,4 +129,5 @@ if __name__=="__main__":
             for still in (False,True):
                 suffix=("-mobile" if mobile else "")+("-still" if still else "")
                 (OUT/f"{name}{suffix}.svg").write_text(draw(mobile,still),encoding="utf-8",newline="\n")
+
 

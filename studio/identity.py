@@ -10,7 +10,7 @@ PIXEL = b64encode((SOURCE / "pixel-muath.webp").read_bytes()).decode()
 
 
 def paths(name):
-    svg = (SOURCE / f"{name}.svg").read_text()
+    svg = (SOURCE / f"{name}.svg").read_text(encoding="utf8")
     return svg.split(">", 1)[1].rsplit("</svg>", 1)[0]
 
 
@@ -30,45 +30,50 @@ def emblem(x, y, scale):
     return positioned(x, y, scale, paths("ridge"), f'fill="{PAPER}"')
 
 
-def styles(still):
+def styles(still, opening=False):
     rest = f'.point{{fill:{PEACH}}}'
     if still:
         return rest
+    pen = f"ink 1.85s .18s {EASE} both" if opening else f"ink 1.65s .50s {EASE} both"
+    tail_delay = ".77s" if opening else "1.05s"
     return rest + f"""
 @media(prefers-reduced-motion:no-preference){{
-.signature-stroke{{stroke-dasharray:100;animation:ink 1.65s .50s {EASE} both}}
-.signature-tail{{animation-delay:1.05s}}
+.signature-stroke{{stroke-dasharray:100;animation:{pen}}}
+.signature-tail{{animation-delay:{tail_delay}}}
 .name-mask{{transform-box:fill-box;transform-origin:right;animation:name-in 1.15s .12s {EASE} both}}
 .frame{{stroke-dasharray:100;animation:ink 1.35s {EASE} both}}
-.portrait{{animation:enter .78s .12s {EASE} both}}
+.glint{{stroke-dasharray:9 91;animation:light-pass 1.65s 2.38s {EASE} both}}
 .point{{animation:seal .45s 1.70s {EASE} both}}
 }}
 @keyframes ink{{from{{stroke-dashoffset:100}}to{{stroke-dashoffset:0}}}}
 @keyframes name-in{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes enter{{from{{opacity:.38;transform:translateY(6px)}}to{{opacity:1;transform:translateY(0)}}}}
+@keyframes light-pass{{0%{{opacity:0;stroke-dashoffset:8}}35%{{opacity:.76}}100%{{opacity:0;stroke-dashoffset:-85}}}}
 @keyframes seal{{from{{opacity:0}}to{{opacity:1}}}}
 """
 
 
-def root(w,h,title,inside,still):
+def root(w,h,title,inside,still,opening=False):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<title>{title}</title><style>{styles(still)}</style>{inside}</svg>
+<title>{title}</title><style>{styles(still,opening)}</style>{ink_cycle() if opening and not still else ""}{inside}</svg>
 """
 
 
 def hero(mobile,still):
     if mobile:
-        w,h=440,294
-        sx,sy,ss=20,190,.71
-        ar=name(20,113,32,"arabic",PAPER)
-        en=name(19,155,41,"latin",PAPER)
-        px,py,pw=223,142,217
-        ex,ey,es=15,15,.39
-        label_x,label_y,label_size=74,44,15
-        arch="M226 294v-80a106 106 0 0 1 212 0v80"
-        arc="M243 294v-81a89 89 0 0 1 178 0v81"
-        guide="M19 182h164"
-        mx,my,mw,mh=14,64,205,61
+        w,h=320,292
+        sx,sy,ss=13,211,.47
+        ar=name(15,133,33,"arabic",PAPER)
+        en=name(14,172,44,"latin",PAPER)
+        px,py,pw=151,181,165
+        ex,ey,es=12,12,.41
+        label = ('<text x="74" y="25" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
+                 '<tspan>Software Engineering</tspan>'
+                 '<tspan x="74" dy="23">AI Integration</tspan>'
+                 '<tspan x="74" dy="23">Systems Observability</tspan></text>')
+        arch="M154 292v-34a82 82 0 0 1 164 0v34"
+        arc="M164 292v-34a72 72 0 0 1 144 0v34"
+        guide="M15 193h108"
+        mx,my,mw,mh=9,85,197,59
     else:
         w,h=960,344
         sx,sy,ss=38,246,.79
@@ -76,7 +81,8 @@ def hero(mobile,still):
         en=name(36,220,88,"latin",PAPER)
         px,py,pw=539,45,421
         ex,ey,es=35,20,.46
-        label_x,label_y,label_size=107,54,18
+        label = ('<text x="107" y="54" fill="#f0dce8" font-family="Arial,sans-serif" font-size="21">'
+                 'Software Engineering · AI Integration · Systems Observability</text>')
         arch="M535 344v-75a211 211 0 0 1 422 0v75"
         arc="M554 344v-75a192 192 0 0 1 384 0v75"
         guide="M39 242h458"
@@ -93,13 +99,14 @@ def hero(mobile,still):
 <path d="{arch}" fill="url(#grain)" opacity=".9"/>
 <g fill="none"><path d="{arch}" class="frame" pathLength="100" stroke="url(#edge)" stroke-width="1.3"/>
 <path d="{arc}" stroke="#b895f1" opacity=".22"/><path d="{guide}" stroke="#a9899a" opacity=".44"/></g>
+<path class="glint" d="{arch}" pathLength="100" fill="none" opacity="0" stroke="#ffe3c3" stroke-linecap="round" stroke-width="2"/>
 {emblem(ex,ey,es)}
-<text x="{label_x}" y="{label_y}" fill="#e0c9d7" font-family="Arial,sans-serif" font-size="{label_size}">Makkah, Saudi Arabia</text>
+{label}
 <g clip-path="url(#reveal)">{ar}</g>{en}
 <g class="portrait"><image x="{px}" y="{py}" width="{pw}" height="{ph:.2f}" xlink:href="data:image/webp;base64,{PIXEL}"/></g>
 {signature(sx,sy,ss)}
 """
-    return root(w,h,"Muath Alsulami · معاذ السلمي — Makkah",inside,still)
+    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",inside,still,opening=True)
 
 
 def closing(mobile,still):
@@ -110,11 +117,36 @@ def closing(mobile,still):
     d=f"M8 {y}h{axis-91}l13 -12 13 12h19l10 -10 9 10h18"
     ink=signature(axis+9,6,.58 if mobile else .79)
     inside=f'<rect width="{w}" height="{h}" rx="16" fill="#171129"/><path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
+    if not still:
+        inside += '<style>@media(prefers-reduced-motion:no-preference){.signature-stroke{animation:none;stroke-dashoffset:0}.signature-tail{animation:underline 10s ease-in-out infinite}}@keyframes underline{0%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}24%,76%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:-100;opacity:0}}</style>'
     return root(w,h,"Muath’s closing signature",inside,still)
+
+
+def ink_cycle():
+    return f"""
+<style>
+@media(prefers-reduced-motion:no-preference){{
+  .signature-stroke{{stroke-dasharray:100;animation:pen 10s {EASE} infinite}}
+  .signature-tail{{animation-name:tail}}
+}}
+@keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}5%{{stroke-dashoffset:64;opacity:1}}11%{{stroke-dashoffset:19;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}87%{{stroke-dashoffset:-8;opacity:.96}}92%{{stroke-dashoffset:-66;opacity:.67}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}
+@keyframes tail{{0%,10%{{stroke-dashoffset:100;opacity:1}}97%,100%{{stroke-dashoffset:100;opacity:0}}19%,86%{{stroke-dashoffset:0;opacity:1}}93%{{stroke-dashoffset:-78;opacity:.60}}96%{{stroke-dashoffset:-100;opacity:0}}}}
+</style>"""
+
+
+def signature_replay(still):
+    motion = "" if still else ink_cycle()
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="114" '
+            f'viewBox="0 0 320 114" role="img"><title>Muath’s handwritten signature</title>'
+            f'{motion}<rect width="320" height="114" rx="16" fill="#171129"/>'
+            f'{signature(14,8,.96)}</svg>\n')
 
 
 def build():
     TARGET.mkdir(exist_ok=True,parents=True)
+    for still in [False,True]:
+        filename = "signature-replay" + ("-still" if still else "") + ".svg"
+        (TARGET/filename).write_text(signature_replay(still),encoding="utf-8",newline="\n")
     for subject,render in [("hero",hero),("closing",closing)]:
         for mobile in [False,True]:
             for still in [False,True]:

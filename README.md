@@ -1,19 +1,83 @@
+<h1>
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/hero-mobile-still.svg">
   <source media="(max-width: 600px)" srcset="assets/flagship/hero-mobile.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/hero.svg">
-  <img src="assets/flagship/hero-still.svg" alt="Muath Alsulami · معاذ السلمي. Personal signature and Makkah emblem." width="100%">
+  <img src="assets/flagship/hero-still.svg" alt="Muath Alsulami · معاذ السلمي. Software Engineering · AI Integration · Systems Observability." width="100%">
+</picture>
+</h1>
+
+**Muath Alsulami · معاذ السلمي**
+
+I build applications around machine learning models and use metrics and logs to understand how services behave. I studied **Artificial Intelligence at Umm Al-Qura University** and graduated with **Second Class Honors**.
+
+[Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Selected work](#selected-work) · [Email](mailto:muath.m.alsulami@gmail.com)
+
+<details>
+<summary>Watch the signature</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/signature-replay.svg">
+  <img src="assets/flagship/signature-replay-still.svg" width="320" alt="Muath’s handwritten signature.">
 </picture>
 
-# Muath Alsulami · معاذ السلمي
+</details>
 
-**Software development & AI integration** · Makkah, Saudi Arabia
+## Selected work
 
-I build application interfaces and Python APIs that connect people to model predictions. During my IT co-op at the National Center for Meteorology, I used metrics and logs to investigate service behavior. I graduated from Umm Al-Qura University in 2026 with **Second Class Honors**.
+### Numoo · نمو
 
-[Selected work](#selected-work) · [Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
+Numoo turned our team’s stock-direction forecasts into a tool a user could operate without running a model. **I built the application interfaces and Flask REST API.** My teammates trained the models.
 
-## Engineering capabilities · المهارات
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/numoo-mobile-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/flagship/numoo-mobile.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/numoo.svg">
+  <img src="assets/flagship/numoo-still.svg" alt="Conceptual architecture. A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
+</picture>
+
+[Read my Numoo integration notes](https://muathmalsulami.github.io/?case=numoo) · [Read my project record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L274-L296)
+
+### National Center for Meteorology · المركز الوطني للأرصاد
+
+**IT cooperative training · Jeddah · April–July 2025.** In a Docker Compose lab, I queried host metrics with PromQL and investigated service logs through Grafana and Loki. I documented what each source could tell us about service behavior.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/ncm-mobile-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/flagship/ncm-mobile.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/ncm.svg">
+  <img src="assets/flagship/ncm-still.svg" alt="In the co-op lab, Prometheus scrapes Node Exporter for host metrics. Grafana queries Prometheus for series and Loki for log entries. Each response returns to the requester." width="100%">
+</picture>
+
+[Explore the training setup](https://muathmalsulami.github.io/?case=ncm) · [Read my training record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L299-L319)
+
+<details>
+<summary>Watch the API and monitoring exchanges</summary>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/exchanges-mobile-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/flagship/exchanges-mobile.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/exchanges.svg">
+  <img src="assets/flagship/exchanges-still.svg" alt="Numoo request and prediction, followed by three monitoring request and response pairs." width="100%">
+</picture>
+
+</details>
+
+### Bilingual portfolio · ملف الأعمال
+
+Readers can find a project by its Arabic or English name and share a direct link to its case study. The search handles Arabic diacritics. Browser tests cover keyboard navigation and links to individual cases.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/flagship/portfolio-mobile.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/portfolio.svg">
+  <img src="assets/flagship/portfolio-still.svg" alt="Arabic and English portfolio home views, followed by a real search for نمو returning Numoo." width="100%">
+</picture>
+
+[Visit the portfolio](https://muathmalsulami.github.io/#home) · [Search code](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/atelier.js#L419-L437)  
+[Browser tests](https://github.com/muathmalsulami/muathmalsulami.github.io/tree/main/qa) · [Pages deployment](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/main/.github/workflows/pages.yml)
+
+## Engineering practice · المهارات الهندسية
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/capabilities-mobile-still.svg">
@@ -22,57 +86,19 @@ I build application interfaces and Python APIs that connect people to model pred
   <img src="assets/flagship/capabilities-still.svg" alt="Application development with HTML, CSS and JavaScript. Model integration with Python, Flask and REST. Monitoring with Docker, Prometheus, Loki and Grafana. Version control with Git and GitHub." width="100%">
 </picture>
 
-<details>
-<summary>Tools in practice</summary>
+**Foundations** · Academic work in SQL and data organization. Hands-on familiarity with Linux environments. [Portfolio skills record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L651-L713).
 
-- **Application development** · HTML, CSS and JavaScript for bilingual layouts. Git branches and pull requests for review.
-- **AI integration** · Python and Flask endpoints for serving the Numoo team’s predictions.
-- **Systems training** · Docker Compose, Node Exporter, Prometheus, PromQL, Grafana and Loki for investigating metrics and logs.
+<details>
+<summary>Where I used these tools</summary>
+
+**AI integration** · Python and Flask for the API between Numoo’s application and its models.  
+**Systems** · Docker Compose for the services, PromQL for metrics, and Loki for logs.  
+
+**Software engineering** · HTML, CSS and JavaScript for bilingual layouts. Git, pull requests and browser checks for reviewing changes.
 
 </details>
 
-## Selected work
-
-### Numoo · نمو
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/numoo-mobile-still.svg">
-  <source media="(max-width: 600px)" srcset="assets/flagship/numoo-mobile.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/numoo.svg">
-  <img src="assets/flagship/numoo-still.svg" alt="A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
-</picture>
-
-For our university stock-direction forecasting project, **I built the application interfaces and Flask REST API**. My teammates trained the models. My part was getting a prediction from their work into a screen someone could use.
-
-[Read the Numoo project notes](https://muathmalsulami.github.io/?case=numoo)
-
-### National Center for Meteorology · المركز الوطني للأرصاد
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/ncm-mobile-still.svg">
-  <source media="(max-width: 600px)" srcset="assets/flagship/ncm-mobile.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/ncm.svg">
-  <img src="assets/flagship/ncm-still.svg" alt="Conceptual co-op setup. Host metrics go through Node Exporter and Prometheus to Grafana. Logs reach Grafana through Loki on a separate path." width="100%">
-</picture>
-
-During my **IT cooperative training in Jeddah**, I worked with services running under Docker Compose. I used PromQL to query host metrics and Grafana to inspect them alongside Loki logs, then documented what I found.
-
-[Explore the co-op training setup](https://muathmalsulami.github.io/?case=ncm)
-
-### Bilingual portfolio · ملف الأعمال
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
-  <source media="(max-width: 600px)" srcset="assets/flagship/portfolio-mobile.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/flagship/portfolio.svg">
-  <img src="assets/flagship/portfolio-still.svg" alt="Arabic and English reading layouts illustrate the bilingual portfolio’s responsive design." width="100%">
-</picture>
-
-My portfolio gives Arabic and English readers their own reading direction. HTML, CSS and JavaScript handle responsive layouts and keyboard interactions. The repository includes testing and GitHub workflow files.
-
-[Visit the published portfolio](https://muathmalsulami.github.io/#home) · [Browse the implementation](https://github.com/muathmalsulami/muathmalsulami.github.io)
-
-## Education & professional development · المسيرة
+## Education & credentials · التعليم والمؤهلات
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/journey-mobile-still.svg">
@@ -81,14 +107,14 @@ My portfolio gives Arabic and English readers their own reading direction. HTML,
   <img src="assets/flagship/journey-still.svg" alt="2025 NCM cooperative training. 2026 university graduation, professional classification and technical learning." width="100%">
 </picture>
 
-**2025** · IT cooperative training, National Center for Meteorology.  
-**2026** · Computer science and AI graduate, Umm Al-Qura University, Second Class Honors. Saudi Council of Engineers professional membership, **Specialist in Artificial Intelligence**.
+**Umm Al-Qura University** · Bachelor in Science in Artificial Intelligence · June 2026 · **Second Class Honors**.<br>
+**Saudi Council of Engineers** · Professional classification · Specialist, Artificial Intelligence.
 
-[AI fundamentals training, SAMAI / SDAIA](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/) · [Verify Git and GitHub training, Pathy](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
+**Technical training** · [AI fundamentals through SAMAI / SDAIA](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/) · [Git and GitHub through Pathy](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
 
 ## Contact · تواصل
 
-I’m interested in graduate roles where I can build software, integrate AI models and learn how the resulting systems behave. [Email me](mailto:muath.m.alsulami@gmail.com) · [Connect on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
+I’m based in Makkah and open to graduate opportunities in software engineering and applied AI. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/closing-mobile-still.svg">
