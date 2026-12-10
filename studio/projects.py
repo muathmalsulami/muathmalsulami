@@ -74,10 +74,17 @@ def model(x,y,r):
 
 def mobile_numoo():
     w,h=260,258
-    body=text(14,27,"A prediction’s round trip",20,PAPER,"serif")
-    x=48
-    for y,label,col,delay in [(62,"Application interface",PEACH,.1),(122,"Flask REST API",PEACH,.6),(182,"Team model",LAVENDER,1.1)]:
-        body+=reveal(rect(x,y-17,180,31,PANEL,7,"#736281")+text(138,y+4,label,15,col,"sans","middle"),delay)
+    body=text(14,27,"Numoo · prediction flow",20,PAPER,"serif")
+    # Each node uses the same visual vocabulary as its desktop counterpart.
+    screen=rect(-9,-7,18,14,PANEL,3,PEACH)+path("M-8 -2H8",PEACH,1.3)
+    api=path("M-9 0 0-7 9 0 0 7Z",PEACH,1.6)
+    layers="".join(f'<ellipse cy="{dy}" rx="8" ry="3" fill="{PANEL}" stroke="{LAVENDER}" stroke-width="1.3"/>' for dy in (4,0,-4))
+    nodes=[(62,"App interface",PEACH,screen,.1),(122,"Flask REST API",PEACH,api,.6),
+           (182,"Team model",LAVENDER,layers,1.1)]
+    for y,label,color,icon,delay in nodes:
+        node=rect(48,y-17,186,31,PANEL,7,"#736281")
+        node+=at(67,y-1,icon)+text(85,y+4,label,15,color)
+        body+=reveal(node,delay)
     for y,delay in [(79,.3),(139,.85)]:
         body+=draw(f"M138 {y}v23",PEACH,delay)+reveal(at(138,y+23,path("M-4 -5 0 0 4 -5",PEACH)),delay+.35)
     body+=draw("M48 181H32q-8 0 -8 -8v-43q0 -8 8 -8h16",MINT,1.7)
