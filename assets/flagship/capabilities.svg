@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="322" viewBox="0 0 940 322" role="img"><title>Engineering capabilities</title><style>@media(prefers-reduced-motion:no-preference){
-      .station{animation:station 8s ease-in-out var(--t) infinite}
+      .station{animation:station 5s ease-in-out var(--t) infinite}
       .trace{stroke-dasharray:1;animation:trace 1.25s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
       .arrive{animation:arrive .64s cubic-bezier(.2,.75,.24,1) var(--t,0s) both}
-      .packet{animation:transfer 6s cubic-bezier(.45,0,.25,1) infinite}
+      .packet{animation:transfer 5s cubic-bezier(.45,0,.25,1) infinite}
       .piece{animation:assemble 1.25s var(--t,0s) cubic-bezier(.2,.75,.24,1) both}
-      .signal{stroke-dasharray:12 100;animation:sweep 6s .42s ease-in-out infinite}
+      .signal{stroke-dasharray:12 100;animation:sweep 5s .42s ease-in-out infinite}
       .imprint{transform-box:fill-box;transform-origin:center;animation:imprint .95s var(--t,0s) ease-out both}
       
       }@keyframes station{0%,35%,100%{stroke-width:2}15%{stroke-width:4}}

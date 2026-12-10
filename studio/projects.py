@@ -221,7 +221,7 @@ if __name__=='__main__':
                 svg=plate(*args,animated)
                 if name in {"exchanges", "numoo", "ncm"} and animated:
                     cycle="""<style>@media(prefers-reduced-motion:no-preference){
-                    .packet{animation:exchange 8s ease-in-out var(--delay) infinite}
+                    .packet{animation:exchange 5s ease-in-out var(--delay) infinite}
                     }@keyframes exchange{0%{opacity:0;stroke-dashoffset:.08}
                     2%,8%{opacity:1}11%,100%{opacity:0;stroke-dashoffset:-1}}</style>"""
                     svg=svg.removesuffix("</svg>\n")+cycle+"</svg>\n"

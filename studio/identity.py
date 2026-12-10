@@ -118,7 +118,7 @@ def closing(mobile,still):
     ink=signature(axis+9,6,.58 if mobile else .79)
     inside=f'<rect width="{w}" height="{h}" rx="16" fill="#171129"/><path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
     if not still:
-        inside += '<style>@media(prefers-reduced-motion:no-preference){.signature-stroke{animation:none;stroke-dashoffset:0}.signature-tail{animation:underline 9s ease-in-out infinite}}@keyframes underline{0%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}24%,76%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:-100;opacity:0}}</style>'
+        inside += '<style>@media(prefers-reduced-motion:no-preference){.signature-stroke{animation:none;stroke-dashoffset:0}.signature-tail{animation:underline 10s ease-in-out infinite}}@keyframes underline{0%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}24%,76%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:-100;opacity:0}}</style>'
     return root(w,h,"Muath’s closing signature",inside,still)
 
 
@@ -126,7 +126,7 @@ def ink_cycle():
     return f"""
 <style>
 @media(prefers-reduced-motion:no-preference){{
-  .signature-stroke{{stroke-dasharray:100;animation:pen 16s {EASE} infinite}}
+  .signature-stroke{{stroke-dasharray:100;animation:pen 10s {EASE} infinite}}
   .signature-tail{{animation-name:tail}}
 }}
 @keyframes pen{{0%{{stroke-dashoffset:100;opacity:1}}5%{{stroke-dashoffset:64;opacity:1}}11%{{stroke-dashoffset:19;opacity:1}}15%,84%{{stroke-dashoffset:0;opacity:1}}87%{{stroke-dashoffset:-8;opacity:.96}}92%{{stroke-dashoffset:-66;opacity:.67}}96%{{stroke-dashoffset:-100;opacity:0}}97%,100%{{stroke-dashoffset:100;opacity:0}}}}

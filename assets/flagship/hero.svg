@@ -15,7 +15,7 @@
 </style>
 <style>
 @media(prefers-reduced-motion:no-preference){
-  .signature-stroke{stroke-dasharray:100;animation:pen 16s cubic-bezier(.2,.75,.24,1) infinite}
+  .signature-stroke{stroke-dasharray:100;animation:pen 10s cubic-bezier(.2,.75,.24,1) infinite}
   .signature-tail{animation-name:tail}
 }
 @keyframes pen{0%{stroke-dashoffset:100;opacity:1}5%{stroke-dashoffset:64;opacity:1}11%{stroke-dashoffset:19;opacity:1}15%,84%{stroke-dashoffset:0;opacity:1}87%{stroke-dashoffset:-8;opacity:.96}92%{stroke-dashoffset:-66;opacity:.67}96%{stroke-dashoffset:-100;opacity:0}97%,100%{stroke-dashoffset:100;opacity:0}}
