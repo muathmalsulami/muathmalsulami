@@ -70,7 +70,7 @@ def capabilities(mobile,still):
     for pos,index in enumerate(rows):
         title,proof,detail,marks,accent=ATLAS[index]
         x,y=(10,10+unit*pos+(30 if pos == 3 else 0)) if mobile else (22+(pos%2)*465,15+(pos//2)*unit)
-        group=[text(0,15,proof,13 if mobile else 15,accent),text(0,46,title,23 if mobile else 29,"#fcf6f4",serif=True)]
+        group=[text(0,15,proof,13 if mobile else 15,accent),text(0,46,title,21 if mobile else 29,"#fcf6f4",serif=True)]
         group.append(f'<g transform="translate({171 if mobile else 345} 1) scale({.83 if mobile else 1})">{motif(index,accent)}</g>')
         if not mobile:
             group.append(text(0,72,detail,16,"#d9cddd"))
@@ -87,7 +87,8 @@ def capabilities(mobile,still):
             group.append(logo(key,cx-10,yy+3,21))
             if not paired:
                 group.append(f'<text x="{cx}" y="{yy+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{14}" fill="#f1e6f5">{escape(label)}</text>')
-        group.append(f'<path d="M0 {unit-5+(30 if paired else 0)}h{234 if mobile else 418}" stroke="#53415c"/>')
+        if pos < (3 if mobile else 2):
+            group.append(f'<path d="M0 {unit-5+(30 if paired else 0)}h{234 if mobile else 418}" stroke="#53415c"/>')
         body.append(f'<g transform="translate({x} {y})">{"".join(group)}</g>')
     return document(width,height,"Engineering capabilities",body,still)
 

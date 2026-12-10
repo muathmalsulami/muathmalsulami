@@ -175,18 +175,18 @@ def capture(name,x,y,w,h):
     return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/webp;base64,{raster}"/>'
 
 def portfolio(m):
-    w,h=(260,356) if m else (900,257)
+    w,h=(260,372) if m else (900,257)
     body=text(14 if m else 24,27 if m else 33,"One project, two languages",18 if m else 25,PAPER,"serif")
     # A paired spread for the home views, then a readable detail of the actual result.
     for i,(lang,label) in enumerate([("ar","RTL"),("en","LTR")]):
-        x,y=(12+44*i,40+95*i) if m else (23+267*i,56)
+        x,y=(14+47*i,40+98*i) if m else (23+267*i,56)
         width,height=(175,94) if m else (254,146)
         body+=reveal(capture(lang,x,y,width,height),.12+i*.38,"rtl" if i==0 else "ltr")
-        label_x=(196 if i==0 else 15) if m else x
-        body+=text(label_x,y+height-7 if m else y+height+18,label,14,PEACH,"mono")
-    x,y=(14,230) if m else (574,50)
+        label_x=(201 if i==0 else 14) if m else x
+        body+=text(label_x,y+height/2+5 if m else y+height+18,label,14,PEACH,"mono")
+    x,y=(14,240) if m else (574,50)
     body+=text(x,y+17,"Finding Numoo",17 if m else 21,MINT,"serif")
-    width,height=(210,100) if m else (297,140)
+    width,height=(232,108) if m else (297,140)
     body+=reveal(capture("search",x,y+24,width,height),1.05,"rtl")
     return w,h,DARK,body,"The bilingual portfolio","Published Arabic and English home views and a magnified detail of the actual Numoo search result."
 
