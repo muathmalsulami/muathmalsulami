@@ -58,56 +58,48 @@ def root(w,h,title,inside,still,opening=False):
 """
 
 
-def hero(mobile,still):
-    if mobile:
-        w,h=320,292
-        sx,sy,ss=13,211,.47
-        ar=name(15,133,33,"arabic",PAPER)
-        en=name(14,172,44,"latin",PAPER)
-        px,py,pw=151,181,165
-        ex,ey,es=12,12,.41
-        label = ('<text x="74" y="25" fill="#f0dce8" font-family="Arial,sans-serif" font-size="19">'
-                 '<tspan>Software Engineering</tspan>'
-                 '<tspan x="74" dy="23">AI Integration</tspan>'
-                 '<tspan x="74" dy="23">Systems Observability</tspan></text>')
-        arch="M154 292v-34a82 82 0 0 1 164 0v34"
-        arc="M164 292v-34a72 72 0 0 1 144 0v34"
-        guide="M15 193h108"
-        mx,my,mw,mh=9,85,197,59
-    else:
-        w,h=960,344
-        sx,sy,ss=38,246,.79
-        ar=name(40,144,48,"arabic",PAPER)
-        en=name(36,220,88,"latin",PAPER)
-        px,py,pw=539,45,421
-        ex,ey,es=35,20,.46
-        label = ('<text x="107" y="54" fill="#f0dce8" font-family="Arial,sans-serif" font-size="21">'
-                 'Software Engineering · AI Integration · Systems Observability</text>')
-        arch="M535 344v-75a211 211 0 0 1 422 0v75"
-        arc="M554 344v-75a192 192 0 0 1 384 0v75"
-        guide="M39 242h458"
-        mx,my,mw,mh=32,81,254,83
-    ph=pw*2/3
-    inside=f"""
-<defs>
-<radialGradient id="stage" cx=".82" cy=".69" r=".85"><stop stop-color="#473047"/><stop offset=".53" stop-color="#241830"/><stop offset="1" stop-color="#100c1d"/></radialGradient>
-<linearGradient id="edge"><stop stop-color="#ffc597"/><stop offset=".65" stop-color="#b895f1"/><stop offset="1" stop-color="#6f567d"/></linearGradient>
-<pattern id="grain" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#dcbcd9" opacity=".23"/></pattern>
-<clipPath id="reveal"><rect class="name-mask" x="{mx}" y="{my}" width="{mw}" height="{mh}"/></clipPath>
-</defs>
-<rect width="{w}" height="{h}" rx="18" fill="url(#stage)"/>
-<path d="{arch}" fill="url(#grain)" opacity=".9"/>
-<g fill="none"><path d="{arch}" class="frame" pathLength="100" stroke="url(#edge)" stroke-width="1.3"/>
-<path d="{arc}" stroke="#b895f1" opacity=".22"/><path d="{guide}" stroke="#a9899a" opacity=".44"/></g>
-<path class="glint" d="{arch}" pathLength="100" fill="none" opacity="0" stroke="#ffe3c3" stroke-linecap="round" stroke-width="2"/>
-{emblem(ex,ey,es)}
-{label}
-<g clip-path="url(#reveal)">{ar}</g>{en}
-<g class="portrait"><image x="{px}" y="{py}" width="{pw}" height="{ph:.2f}" xlink:href="data:image/webp;base64,{PIXEL}"/></g>
-{signature(sx,sy,ss)}
-"""
-    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",inside,still,opening=True)
+def layer(asset,x,y,width,height,attrs=""):
+    src=b64encode((SOURCE/(asset+'.webp')).read_bytes()).decode()
+    return f'<image x="{x}" y="{y}" width="{width}" height="{height}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,{src}" {attrs}/>'
 
+def panorama(w,h,opacity):
+    return f"""<defs>
+    <clipPath id="bounds"><rect width="{w}" height="{h}" rx="16"/></clipPath>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#140e2a" stop-opacity=".94"/><stop offset=".6" stop-color="#22143a" stop-opacity=".46"/><stop offset="1" stop-color="#0f0a21" stop-opacity=".24"/></linearGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="black"/><stop offset=".17" stop-color="white"/><stop offset=".84" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <linearGradient id="topfade" x2="0" y2="1"><stop stop-color="black"/><stop offset=".065" stop-color="white"/></linearGradient>
+    <mask id="top" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#topfade)"/></mask>
+    <mask id="soft" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#side)"/></mask>
+    <mask id="base"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask></defs>
+    <g clip-path="url(#bounds)"><rect width="{w}" height="{h}" fill="#120d22"/>
+    {layer('makkah',0,h-w*.563,w,w*.563,f'opacity="{opacity}"')}
+    <rect width="{w}" height="{h}" fill="url(#dusk)"/></g>"""
+
+def hero(mobile,still):
+    w,h=(320,345) if mobile else (960,356)
+    body=panorama(w,h,.72)
+    if mobile:
+        body+=emblem(12,13,.4)
+        labels=['Software Engineering','AI Integration','Systems Observability']
+        body+=''.join(f'<text x="72" y="{24+i*22}" fill="#f4e3ef" font-family="Arial,sans-serif" font-size="18">{s}</text>' for i,s in enumerate(labels))
+        body+=name(14,115,31,'arabic',PAPER)+name(13,151,40,'latin',PAPER)
+        vx,vy,vw,px,py,pw=137,151,188,60,224,180
+        sx,sy,ss=12,167,.42
+    else:
+        body+=emblem(33,23,.48)
+        body+='<text x="103" y="55" fill="#f4e3ef" font-family="Arial,sans-serif" font-size="18.5">Software Engineering · AI Integration · Systems Observability</text>'
+        body+=name(35,140,50,'arabic',PAPER)+name(31,217,84,'latin',PAPER)
+        vx,vy,vw,px,py,pw=636,0,324,450,145,315
+        sx,sy,ss=34,241,.82
+    body+='<g clip-path="url(#bounds)">'
+    body+='<g mask="url(#base)"><g mask="url(#top)">'+layer('vr',vx,vy,vw,vw*.896,'mask="url(#soft)"')+'</g></g>'
+    route='M13 291Q51 238 142 272T307 213' if mobile else 'M315 321C430 150 582 318 723 245Q834 210 915 124'
+    body+=f'<path d="{route}" fill="none" stroke="#fbc697" stroke-opacity=".42"/><path d="{route}" pathLength="100" fill="none" stroke="#ffe2ae" stroke-width="2" stroke-linecap="round" class="light" opacity="0"/>'
+    body+=layer('pixel-muath',px,py,pw,pw*2/3)+'</g>'+signature(sx,sy,ss)
+    if not still:
+        body+='<style>@media(prefers-reduced-motion:no-preference){.light{stroke-dasharray:7 93;animation:horizon 5s ease-in-out infinite}}@keyframes horizon{0%{stroke-dashoffset:8;opacity:0}18%,63%{opacity:.98}86%,100%{stroke-dashoffset:-93;opacity:0}}</style>'
+    return root(w,h,"Muath Alsulami · معاذ السلمي — Software Engineering · AI Integration · Systems Observability",body,still,opening=True)
 
 def closing(mobile,still):
     w,h=(440,81) if mobile else (960,95)
@@ -116,7 +108,7 @@ def closing(mobile,still):
     # A stepped fragment of the imprint links the horizon to the final pen stroke.
     d=f"M8 {y}h{axis-91}l13 -12 13 12h19l10 -10 9 10h18"
     ink=signature(axis+9,6,.58 if mobile else .79)
-    inside=f'<rect width="{w}" height="{h}" rx="16" fill="#171129"/><path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
+    inside=panorama(w,h,.83)+f'<path class="frame" pathLength="100" d="{d}" fill="none" stroke="#a988b9" stroke-width="1.2"/>{ink}'
     if not still:
         inside += '<style>@media(prefers-reduced-motion:no-preference){.signature-stroke{animation:none;stroke-dashoffset:0}.signature-tail{animation:underline 10s ease-in-out infinite}}@keyframes underline{0%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}24%,76%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:-100;opacity:0}}</style>'
     return root(w,h,"Muath’s closing signature",inside,still)

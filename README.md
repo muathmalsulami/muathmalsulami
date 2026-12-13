@@ -9,9 +9,9 @@
 
 **Muath Alsulami · معاذ السلمي**
 
-I build applications around machine learning models and use metrics and logs to understand how services behave. I studied **Artificial Intelligence at Umm Al-Qura University** and graduated with **Second Class Honors**.
+I build bilingual web apps, connect AI models to APIs, and use metrics and logs to investigate service behavior. **Artificial Intelligence graduate · Umm Al-Qura University · Second Class Honors.**
 
-[Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Selected work](#selected-work) · [Email](mailto:muath.m.alsulami@gmail.com)
+[Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
 
 <details>
 <summary>Watch the signature</summary>
@@ -27,7 +27,7 @@ I build applications around machine learning models and use metrics and logs to 
 
 ### Numoo · نمو
 
-Numoo turned our team’s stock-direction forecasts into a tool a user could operate without running a model. **I built the application interfaces and Flask REST API.** My teammates trained the models.
+For our stock forecasting capstone, **I built the interfaces and Flask REST API** so users could request a prediction and see the expected direction of a stock’s price. My teammates trained the models.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/numoo-mobile-still.svg">
@@ -36,7 +36,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
   <img src="assets/flagship/numoo-still.svg" alt="Conceptual architecture. A request travels from an application interface through Flask to the team model. The prediction returns through the API to the interface." width="100%">
 </picture>
 
-[Read my Numoo integration notes](https://muathmalsulami.github.io/?case=numoo) · [Read my project record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L274-L296)
+[Trace a simulated request](https://muathmalsulami.github.io/#lab-integrate) · [Case study](https://muathmalsulami.github.io/?case=numoo) · [My project notes](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/ac24e9c5a59fd9d7b9e8ee41c465505a130f3ba1/app.js#L269-L292)
 
 ### National Center for Meteorology · المركز الوطني للأرصاد
 
@@ -49,7 +49,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
   <img src="assets/flagship/ncm-still.svg" alt="In the co-op lab, Prometheus scrapes Node Exporter for host metrics. Grafana queries Prometheus for series and Loki for log entries. Each response returns to the requester." width="100%">
 </picture>
 
-[Explore the training setup](https://muathmalsulami.github.io/?case=ncm) · [Read my training record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L299-L319)
+[Simulate a load spike](https://muathmalsulami.github.io/#lab-observe) · [Training setup](https://muathmalsulami.github.io/?case=ncm) · [My training notes](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/ac24e9c5a59fd9d7b9e8ee41c465505a130f3ba1/app.js#L293-L316)
 
 <details>
 <summary>Watch the API and monitoring exchanges</summary>
@@ -65,7 +65,7 @@ Numoo turned our team’s stock-direction forecasts into a tool a user could ope
 
 ### Bilingual portfolio · ملف الأعمال
 
-Readers can find a project by its Arabic or English name and share a direct link to its case study. The search handles Arabic diacritics. Browser tests cover keyboard navigation and links to individual cases.
+I built a portfolio that switches between Arabic and English, including right-to-left layouts. Search ignores Arabic diacritics, and each case study has a shareable link. Two interactive demos explain API requests and service monitoring using simulated data.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
@@ -74,7 +74,7 @@ Readers can find a project by its Arabic or English name and share a direct link
   <img src="assets/flagship/portfolio-still.svg" alt="Arabic and English portfolio home views, followed by a real search for نمو returning Numoo." width="100%">
 </picture>
 
-[Visit the portfolio](https://muathmalsulami.github.io/#home) · [Search code](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/atelier.js#L419-L437)  
+[Visit the portfolio](https://muathmalsulami.github.io/#home) · [Search code](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/ac24e9c5a59fd9d7b9e8ee41c465505a130f3ba1/atelier.js#L419-L437)<br>
 [Browser tests](https://github.com/muathmalsulami/muathmalsulami.github.io/tree/main/qa) · [Pages deployment](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/main/.github/workflows/pages.yml)
 
 ## Engineering practice · المهارات الهندسية
@@ -86,7 +86,9 @@ Readers can find a project by its Arabic or English name and share a direct link
   <img src="assets/flagship/capabilities-still.svg" alt="Application development with HTML, CSS and JavaScript. Model integration with Python, Flask and REST. Monitoring with Docker, Prometheus, Loki and Grafana. Version control with Git and GitHub." width="100%">
 </picture>
 
-**Foundations** · Academic work in SQL and data organization. Hands-on familiarity with Linux environments. [Portfolio skills record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/81302e38e481afbfa6136a5ba26382f1f180f0a5/app.js#L651-L713).
+[Explore skills by project](https://muathmalsulami.github.io/#skills)
+
+**Foundations** · Academic work in SQL and data organization. Hands-on familiarity with Linux environments. [Portfolio skills record](https://github.com/muathmalsulami/muathmalsulami.github.io/blob/ac24e9c5a59fd9d7b9e8ee41c465505a130f3ba1/app.js#L647-L710).
 
 <details>
 <summary>Where I used these tools</summary>
@@ -110,11 +112,13 @@ Readers can find a project by its Arabic or English name and share a direct link
 **Umm Al-Qura University** · Bachelor in Science in Artificial Intelligence · June 2026 · **Second Class Honors**.<br>
 **Saudi Council of Engineers** · Professional classification · Specialist, Artificial Intelligence.
 
+[Follow my journey](https://muathmalsulami.github.io/#journey)
+
 **Technical training** · [AI fundamentals through SAMAI / SDAIA](https://www.linkedin.com/in/muath-m-alsulami/details/certifications/) · [Git and GitHub through Pathy](https://learn.pathy.sa/certificate/PTHYHCR6WZ3G5Q93)
 
 ## Contact · تواصل
 
-I’m based in Makkah and open to graduate opportunities in software engineering and applied AI. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
+Based in Makkah, I’m open to graduate opportunities in software engineering and applied AI. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/closing-mobile-still.svg">

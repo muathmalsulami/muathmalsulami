@@ -1,3 +1,4 @@
+from base64 import b64encode
 """Generate the capability folio and career timeline from the local portfolio marks."""
 from html import escape
 from pathlib import Path
@@ -94,13 +95,16 @@ def capabilities(mobile,still):
 
 def journey(mobile,still):
     width,height=(254,379) if mobile else (940,222)
-    paper,ink,plum="#f8efe3","#312338","#754767"
+    paper,ink,plum="#18112a","#f9f3ff","#ffd1a3"
     body=[f'<rect width="{width}" height="{height}" rx="14" fill="{paper}"/>']
+    sky=b64encode((STUDIO/'identity/sky.webp').read_bytes()).decode()
+    heightSky=84 if mobile else 135
+    body.append(f'<defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#18112a" stop-opacity=".42"/><stop offset="1" stop-color="#18112a"/></linearGradient><clipPath id="hills"><rect width="{width}" height="{height}" rx="14"/></clipPath></defs><g clip-path="url(#hills)"><image width="{width}" height="{heightSky}" preserveAspectRatio="xMidYMid slice" href="data:image/webp;base64,{sky}"/><rect width="{width}" height="{heightSky}" fill="url(#fog)"/></g>')
     entries=[
-        ("APR–JUL 2025","Systems in practice","IT co-op · NCM, Jeddah"),
+        ("APR–JUL 2025","IT co-op","NCM · Jeddah"),
         ("JUN 2026","Artificial Intelligence","Umm Al-Qura","Second Class Honors"),
-        ("OCT 2026","Professional classification","Saudi Council of Engineers","AI specialist"),
-        ("OCT–NOV 2026","Further training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
+        ("OCT 2026","SCE classification","Saudi Council of Engineers","AI specialist"),
+        ("OCT–NOV 2026","Technical training","SAMAI · AI fundamentals","Pathy · Git and GitHub")]
     if mobile:
         points=[(12,22),(12,106),(12,202),(12,299)]
         route="M12 22C3 52 20 78 12 106S5 168 12 202S19 268 12 299"

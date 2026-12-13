@@ -114,7 +114,7 @@ def verify(readme):
             require(url.fragment in anchors, f"no section for {link}")
         else:
             require(url.scheme in {"https","mailto"} or (ROOT/link).is_file(), f"invalid destination {link}")
-    for evidence in ("case=numoo","case=ncm","app.js#L274-L296","app.js#L299-L319","atelier.js#","/qa","/pages.yml"):
+    for evidence in ("case=numoo","case=ncm","#lab-integrate","#lab-observe","app.js#L269-L292","app.js#L293-L316","atelier.js#","/qa","/pages.yml"):
         require(any(evidence in link for link in links), f"missing evidence link containing {evidence}")
     require("Second Class Honors" in readme and "3.54" not in readme, "check honors and GPA exclusion")
     require("My teammates trained the models" in readme, "missing model training attribution")
