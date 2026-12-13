@@ -176,7 +176,7 @@ def capture(name,x,y,w,h):
 
 def portfolio(m):
     w,h=(260,372) if m else (900,257)
-    body=text(14 if m else 24,27 if m else 33,"One project, two languages",18 if m else 25,PAPER,"serif")
+    body=text(14 if m else 24,27 if m else 33,"Bilingual search",18 if m else 25,PAPER,"serif")
     # A paired spread for the home views, then a readable detail of the actual result.
     for i,(lang,label) in enumerate([("ar","RTL"),("en","LTR")]):
         x,y=(14+47*i,40+98*i) if m else (23+267*i,56)
@@ -185,7 +185,7 @@ def portfolio(m):
         label_x=(201 if i==0 else 14) if m else x
         body+=text(label_x,y+height/2+5 if m else y+height+18,label,14,PEACH,"mono")
     x,y=(14,240) if m else (574,50)
-    body+=text(x,y+17,"Finding Numoo",17 if m else 21,MINT,"serif")
+    body+=text(x,y+17,"Find Numoo",17 if m else 20,MINT,"serif")
     width,height=(232,108) if m else (297,140)
     body+=reveal(capture("search",x,y+24,width,height),1.05,"rtl")
     return w,h,DARK,body,"The bilingual portfolio","Published Arabic and English home views and a magnified detail of the actual Numoo search result."
