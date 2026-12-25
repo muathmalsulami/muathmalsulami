@@ -23,6 +23,43 @@ I build bilingual web apps, connect AI models to APIs, and use metrics and logs 
 
 </details>
 
+## Featured work · أعمال مختارة
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/muathmalsulami/NASAB"><img src="assets/featured/nasab.svg" alt="NASAB · نَسَب workflow illustration" width="100%"></a>
+<h3>NASAB · نَسَب</h3>
+<p><code>Python · ML · Code lineage</code></p>
+<p>Experimental code lineage attribution with a fixed evidence budget and an abstention option.</p>
+<a href="https://github.com/muathmalsulami/NASAB">Research repository ↗</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://muathmalsulami.github.io/?case=numoo"><img src="assets/featured/numoo.svg" alt="Numoo · نمو workflow illustration" width="100%"></a>
+<h3>Numoo · نمو</h3>
+<p><code>Flask · REST · Python</code></p>
+<p>Built the interface and Flask REST API for our stock forecasting capstone.</p>
+<a href="https://muathmalsulami.github.io/?case=numoo">Case study ↗</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://muathmalsulami.github.io/#home"><img src="assets/featured/portfolio.svg" alt="Bilingual Portfolio workflow illustration" width="100%"></a>
+<h3>Bilingual Portfolio</h3>
+<p><code>JavaScript · HTML · CSS</code></p>
+<p>A bilingual portfolio with RTL layouts, Arabic-aware search and interactive demos.</p>
+<a href="https://muathmalsulami.github.io/#home">Live portfolio ↗</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://muathmalsulami.github.io/?case=ncm"><img src="assets/featured/observability.svg" alt="NCM Observability Lab workflow illustration" width="100%"></a>
+<h3>NCM Observability Lab</h3>
+<p><code>Docker · Grafana · PromQL</code></p>
+<p>Investigated service behavior through metrics and logs during IT cooperative training.</p>
+<a href="https://muathmalsulami.github.io/?case=ncm">Training case study ↗</a>
+</td>
+</tr>
+</table>
+
 ## Selected work
 
 ### NASAB · نَسَب
