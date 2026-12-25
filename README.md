@@ -28,7 +28,7 @@ I build bilingual web apps, connect AI models to APIs, and use metrics and logs 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/muathmalsulami/NASAB"><img src="assets/featured/nasab-motion.gif" alt="NASAB · نَسَب workflow illustration" width="100%"></a>
+<a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-story.gif" alt="NASAB · نَسَب workflow illustration" width="100%"></a>
 <h3>NASAB · نَسَب</h3>
 <p><code>Python · ML · Code lineage</code></p>
 <p>Experimental code lineage attribution with a fixed evidence budget and an abstention option.</p>
@@ -66,7 +66,7 @@ I build bilingual web apps, connect AI models to APIs, and use metrics and logs 
 
 An experimental AI data lineage project exploring direct code predecessor attribution under a fixed evidence budget. The best recorded development run achieved 89.19% precision at 35% recall. Independent confirmation remains pending.
 
-<a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-flow-motion.gif" alt="NASAB query, evidence comparison and attribution workflow" width="100%"></a>
+<a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-story.gif" alt="NASAB query, evidence comparison and attribution workflow" width="100%"></a>
 
 [Explore NASAB](https://github.com/muathmalsulami/NASAB) · Python · Machine learning · Code lineage
 
