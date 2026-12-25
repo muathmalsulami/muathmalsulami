@@ -25,6 +25,14 @@ I build bilingual web apps, connect AI models to APIs, and use metrics and logs 
 
 ## Selected work
 
+### NASAB · نَسَب
+
+An experimental AI data lineage project exploring direct code predecessor attribution under a fixed evidence budget. The best recorded development run achieved 89.19% precision at 35% recall. Independent confirmation remains pending.
+
+<a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-flow.svg" alt="NASAB query, evidence comparison and attribution workflow" width="100%"></a>
+
+[Explore NASAB](https://github.com/muathmalsulami/NASAB) · Python · Machine learning · Code lineage
+
 ### Numoo · نمو
 
 For our stock forecasting capstone, **I built the interfaces and Flask REST API** so users could request a prediction and see the expected direction of a stock’s price. My teammates trained the models.
