@@ -64,7 +64,7 @@ I build bilingual web apps, connect AI models to APIs, and use metrics and logs 
 
 ### NASAB · نَسَب
 
-An experimental AI data lineage project exploring direct code predecessor attribution under a fixed evidence budget. The best recorded development run achieved 89.19% precision at 35% recall. Independent confirmation remains pending.
+An experimental AI data lineage project exploring direct code predecessor attribution under a fixed evidence budget. The designated original revision recorded 89.25% precision at 35% recall on the historical development panel. This is a development ranking metric, not overall accuracy or independent lineage-disjoint validation.
 
 <a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-hybrid.gif" alt="NASAB query, evidence comparison and attribution workflow" width="100%"></a>
 
