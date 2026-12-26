@@ -68,7 +68,7 @@ An experimental AI data lineage project exploring direct code predecessor attrib
 
 <a href="https://github.com/muathmalsulami/NASAB"><img src="https://raw.githubusercontent.com/muathmalsulami/NASAB/main/assets/lineage-hybrid.gif" alt="NASAB query, evidence comparison and attribution workflow" width="100%"></a>
 
-[Explore NASAB](https://github.com/muathmalsulami/NASAB) · Python · Machine learning · Code lineage
+[Explore NASAB](https://github.com/muathmalsulami/NASAB) · [Interactive case study](https://muathmalsulami.github.io/nasab.html) · Python · Machine learning · Code lineage
 
 ### Numoo · نمو
 
@@ -110,7 +110,7 @@ For our stock forecasting capstone, **I built the interfaces and Flask REST API*
 
 ### Bilingual portfolio · ملف الأعمال
 
-I built a portfolio that switches between Arabic and English, including right-to-left layouts. Search ignores Arabic diacritics, and each case study has a shareable link. Two interactive demos explain API requests and service monitoring using simulated data.
+I built a portfolio that switches between Arabic and English, including right-to-left layouts. Search ignores Arabic diacritics, and each case study has a shareable link. Interactive demos explain API requests, service monitoring and code-lineage decisions using simulated examples.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/portfolio-mobile-still.svg">
