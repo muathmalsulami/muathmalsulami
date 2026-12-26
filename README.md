@@ -9,9 +9,9 @@
 
 **Muath Alsulami · معاذ السلمي**
 
-I build bilingual web apps, connect AI models to APIs, and use metrics and logs to investigate service behavior. **Artificial Intelligence graduate · Umm Al-Qura University · Second Class Honors.**
+I build bilingual web applications, integrate machine learning with practical software, and use metrics and logs to investigate service behavior. My independent research explores code lineage and evaluation integrity. **Artificial Intelligence graduate · Umm Al-Qura University · Second Class Honors.**
 
-[Portfolio](https://muathmalsulami.github.io/#home) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
+[Portfolio](https://muathmalsulami.github.io/#home) · [Résumé](https://muathmalsulami.github.io/resume.html) · [LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/) · [Email](mailto:muath.m.alsulami@gmail.com)
 
 <details>
 <summary>Watch the signature</summary>
@@ -154,7 +154,8 @@ I built a portfolio that switches between Arabic and English, including right-to
   <img src="assets/flagship/journey-still.svg" alt="2025 NCM cooperative training. 2026 university graduation, professional classification and technical learning." width="100%">
 </picture>
 
-**Umm Al-Qura University** · Bachelor in Science in Artificial Intelligence · June 2026 · **Second Class Honors**.<br>
+**Umm Al-Qura University** · Bachelor of Science in Artificial Intelligence · June 2026 · **Second Class Honors**.<br>
+**KAUST Academy** · Artificial Intelligence Specialization 2026–2027 (in progress). Completed the online stage and placement assessment; accepted to Stage 2 for January 2027.<br>
 **Saudi Council of Engineers** · Professional classification · Specialist, Artificial Intelligence.
 
 [Follow my journey](https://muathmalsulami.github.io/#journey)
@@ -163,7 +164,7 @@ I built a portfolio that switches between Arabic and English, including right-to
 
 ## Contact · تواصل
 
-Based in Makkah, I’m open to graduate opportunities in software engineering and applied AI. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
+Based in Makkah, Saudi Arabia. Open to software engineering and applied AI graduate opportunities, including relocation within Saudi Arabia. [Email me](mailto:muath.m.alsulami@gmail.com) · [Find me on LinkedIn](https://www.linkedin.com/in/muath-m-alsulami/)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/flagship/closing-mobile-still.svg">
